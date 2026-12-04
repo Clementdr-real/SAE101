@@ -39,9 +39,9 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, const positi
         deplacement = getch();
         if (deplacement=='z' || deplacement=='Z')
             updateMat(mat,pos,0,-1);
-        if (deplacement=='a' || deplacement=='A')
+        if (deplacement=='q' || deplacement=='Q')
             updateMat(mat,pos,-1,0);
-        if (deplacement=='e' || deplacement=='E')
+        if (deplacement=='d' || deplacement=='D')
             updateMat(mat,pos,1,0);
         if (deplacement=='s' || deplacement=='S')
             updateMat(mat,pos,0,1);
