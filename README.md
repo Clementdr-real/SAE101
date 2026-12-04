@@ -10,3 +10,6 @@ Le But de cette SAE était de créer un Capture The Flag fonctionnel en ligne de
 > Ce type de jeu a été adapté dans divers domaines, comme le paintball ou l'airsoft mais également dans les jeux vidéo, dans lesquels il est très populaire (notamment lors de parties multijoueur sur des jeux de tir à la première personne ou FPS), ainsi qu'en cybersécurité.
 
 > Il existe de nombreuses variations de ce jeu, tant au niveau des règles que du sort réservé aux joueurs qui se font rattraper avec le drapeau avant d'avoir pu regagner leur base, certaines règles incluant une « prison » par exemple.
+
+#### Sources :
+- Wikipédia "Capture the flag" en français : https://fr.wikipedia.org/wiki/Capture_du_drapeau
