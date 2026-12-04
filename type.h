@@ -1,3 +1,6 @@
+#ifndef type.h
+#define type.h
+
 typedef vector <char> ligne;
 typedef vector <ligne> matrice2D;
 struct position {
@@ -5,3 +8,4 @@ struct position {
     unsigned ordonnee; // Représente la COLONNE
 };
 
+#endif
