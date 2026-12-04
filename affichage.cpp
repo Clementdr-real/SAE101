@@ -46,6 +46,12 @@ void afficheMatrice2D (const matrice2D & mat)
     cout<<endl;
 }
 
+void afficheResult(const matrice2D & mat,ushort & nbCoup){
+    clearScreen();
+    afficheMatrice2D(mat);
+    cout << "Bravo, vous avez gagné en : " << nbCoup << "coups !" << endl;
+}
+
 char getch() {
     char buf = 0;
     struct termios old_tio, new_tio;

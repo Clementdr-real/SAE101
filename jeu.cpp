@@ -29,13 +29,11 @@ void updateMat(matrice2D & mat, position & positionJoueur, int ordonnee, int abs
     mat[positionJoueur.abscisse][positionJoueur.ordonnee] = kSymboleJoueur1;
 }
 
-void bougeJeton (matrice2D & mat, char deplacement, position & pos, const position & posDrapeau, ushort & nbCoup)
+void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup)
 {
-    while(pos.abscisse != posDrapeau.abscisse || pos.ordonnee != posDrapeau.ordonnee)
-    {
         clearScreen();
         afficheMatrice2D(mat);
-        cout<<"saisir un deplacement (a z e s) : ";
+        cout<<"saisir un deplacement (z q s d) : ";
         deplacement = getch();
         if (deplacement=='z' || deplacement=='Z')
             updateMat(mat,pos,0,-1);
@@ -46,8 +44,12 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, const positi
         if (deplacement=='s' || deplacement=='S')
             updateMat(mat,pos,0,1);
         nbCoup+=1;
-    }
-    clearScreen();
-    afficheMatrice2D(mat);
-    cout <<nbCoup;
+
+}
+
+bool aGagne(position & pos, const position & posDrapeau) {
+    if(pos.abscisse == posDrapeau.abscisse && pos.ordonnee == posDrapeau.ordonnee)
+        return true;
+    else
+        return false;
 }
