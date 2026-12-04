@@ -6,7 +6,17 @@
 #include <algorithm>
 #include <termios.h>
 #include <unistd.h>
+#include <constantes.h>
+#include <type.h>
 using namespace std;
+
+void clearScreen ();
+void couleur ();
+void afficheMatrice2D ();
+void updateMat();
+void bougeJeton ();
+bool estValide();
+void genererLabyrinthe();
 
 int main()
 {
