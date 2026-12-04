@@ -1,9 +1,4 @@
 #include <iostream>
-#include <vector>
-#include <string>
-#include <stack>
-#include <random>
-#include <algorithm>
 #include <termios.h>
 #include <unistd.h>
 #include "type.h"
