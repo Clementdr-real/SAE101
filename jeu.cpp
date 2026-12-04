@@ -6,7 +6,13 @@
 #include <algorithm>
 #include <termios.h>
 #include <unistd.h>
+#include "type.h"
+#include "constantes.h"
 using namespace std;
+
+void clearScreen ();
+void afficheMatrice2D (const matrice2D & mat);
+char getch();
 
 void updateMat(matrice2D & mat, position & positionJoueur, int ordonnee, int abscisse)
 {

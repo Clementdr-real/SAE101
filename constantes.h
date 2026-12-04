@@ -1,5 +1,5 @@
-#ifndef constantes.h
-#define constantes.h
+#ifndef CONSTANTES_H
+#define CONSTANTES_H
 
 const unsigned kReset   (0);
 const unsigned kNoir    (30);

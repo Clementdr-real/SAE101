@@ -6,17 +6,17 @@
 #include <algorithm>
 #include <termios.h>
 #include <unistd.h>
-#include <constantes.h>
-#include <type.h>
+#include "constantes.h"
+#include "type.h"
 using namespace std;
 
 void clearScreen ();
-void couleur ();
-void afficheMatrice2D ();
-void updateMat();
-void bougeJeton ();
-bool estValide();
-void genererLabyrinthe();
+void couleur (const unsigned & coul);
+void afficheMatrice2D (const matrice2D & mat);
+void updateMat(matrice2D & mat, position & positionJoueur, int ordonnee, int abscisse);
+void bougeJeton (matrice2D & mat, char deplacement, position & pos, const position & posDrapeau, ushort & nbCoup);
+bool estValide(int lignePos, int colPos, unsigned nbLignes, unsigned nbColonnes);
+void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes,position & positionJoueur, position & posDrapeau);
 
 int main()
 {

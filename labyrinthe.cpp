@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <termios.h>
 #include <unistd.h>
+#include "type.h"
+#include "constantes.h"
 using namespace std;
 
 

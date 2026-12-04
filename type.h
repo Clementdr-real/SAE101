@@ -1,8 +1,9 @@
-#ifndef type.h
-#define type.h
+#ifndef TYPE_H
+#define TYPE_H
+#include <vector>
 
-typedef vector <char> ligne;
-typedef vector <ligne> matrice2D;
+typedef std::vector <char> ligne;
+typedef std::vector <ligne> matrice2D;
 struct position {
     unsigned abscisse; // Représente la LIGNE
     unsigned ordonnee; // Représente la COLONNE
