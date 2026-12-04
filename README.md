@@ -3,7 +3,7 @@ Ce dépôt Github trace notre avancée sur la SAE 1.01
 
 Le But de cette SAE était de créer un Capture The Flag fonctionnel en ligne de commandes.
 
-*Mais d'abord, qu'est ce que* **"Capture The Flag"** ?
+## Mais d'abord, qu'est ce que "Capture The Flag" ?
 
 > La capture du drapeau ou « capturez le drapeau » (souvent abrégé en CTF pour Capture the Flag), est un mode de jeu par équipe, traditionnellement joué en plein air où l'objectif est de capturer le drapeau (ou un autre objet) d'une équipe adverse — localisé dans la « base » ennemie — et de le ramener dans sa base.
 
