@@ -1,5 +1,6 @@
 #include <iostream>
 #include "type.h"
+#include "labyrinthe.h"
 using namespace std;
 
 void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup);
@@ -15,7 +16,7 @@ int main()
     char deplacement=' ';
     ushort coups = 0;
 
-    genererLabyrinthe(grille, 15, 50, positionJoueur, posDrapeau);
+    initJeuFichier("niveau1.yaml", grille, positionJoueur, posDrapeau);
     while(aGagne(positionJoueur,posDrapeau)==false) {
         bougeJeton(grille, deplacement, positionJoueur, coups);
     }
