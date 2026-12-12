@@ -4,6 +4,9 @@
 #include <algorithm>
 #include "type.h"
 #include "constantes.h"
+#include "labyrinthe.h"
+#include <fstream>
+#include <iostream>
 using namespace std;
 
 
@@ -79,4 +82,57 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
             break;
         }
     }
+}
+bool initJeuFichier(const std::string & nomFichier, matrice2D & labyrinthe, position & positionJoueur, position & positionDrapeau)
+{
+    ifstream f(nomFichier);
+    if (!f.is_open()) return false;
+
+    string ligneLue;
+    getline(f, ligneLue);
+    size_t pos = ligneLue.find(':');
+    unsigned nbLignes = static_cast<unsigned>(stoi(ligneLue.substr(pos + 1)));
+    getline(f, ligneLue);
+    pos = ligneLue.find(':');
+    unsigned nbColonnes = static_cast<unsigned>(stoi(ligneLue.substr(pos + 1)));
+    getline(f, ligneLue);   // saute la ligne "joueur:"
+
+    getline(f, ligneLue);   // lit "  ordonnee: 1"
+    pos = ligneLue.find(':');
+    positionJoueur.abscisse = static_cast<unsigned>(stoi(ligneLue.substr(pos + 1)));
+
+    getline(f, ligneLue);   // lit "  abcisse: 1"
+    pos = ligneLue.find(':');
+    positionJoueur.ordonnee = static_cast<unsigned>(stoi(ligneLue.substr(pos + 1)));
+
+    getline(f, ligneLue);   // saute la ligne "drapeau:"
+
+    getline(f, ligneLue);   // lit "  ordonnee: 5" (la LIGNE)
+    pos = ligneLue.find(':');
+    positionDrapeau.abscisse = static_cast<unsigned>(stoi(ligneLue.substr(pos + 1)));
+
+    getline(f, ligneLue);   // lit "  abscisse: 9" (la COLONNE)
+    pos = ligneLue.find(':');
+    positionDrapeau.ordonnee = static_cast<unsigned>(stoi(ligneLue.substr(pos + 1)));
+
+    labyrinthe.clear();
+    getline(f, ligneLue);
+
+    for (unsigned i = 0; i < nbLignes; ++i)
+    {
+        if (!getline(f, ligneLue) || ligneLue.size() < 2)
+            return false;
+
+        string texte = ligneLue.substr(2);
+
+        if (texte.size() != nbColonnes)
+            return false;
+
+        labyrinthe.push_back(ligne(texte.begin(), texte.end()));
+    }
+
+    labyrinthe[positionJoueur.abscisse][positionJoueur.ordonnee] = kSymboleJoueur1;
+    labyrinthe[positionDrapeau.abscisse][positionDrapeau.ordonnee] = kSymboleArrivee;
+
+    return true;
 }
