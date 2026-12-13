@@ -1,6 +1,10 @@
 #include <iostream>
 #include "type.h"
 #include "labyrinthe.h"
+#include "constantes.h"
+#include "labyrinthe.h"
+
+char getch();
 using namespace std;
 
 void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup);
@@ -16,10 +20,30 @@ int main()
     char deplacement=' ';
     ushort coups = 0;
 
-    initJeuFichier("niveau1.yaml", grille, positionJoueur, posDrapeau);
-    while(aGagne(positionJoueur,posDrapeau)==false) {
-        bougeJeton(grille, deplacement, positionJoueur, coups);
+    cout << "1 : labyrinthe aleatoire" << endl;
+    cout << "2 : niveau depuis un fichier" << endl;
+    char choix = getch();
+
+    if (choix == kChoixAleatoire)
+    {
+        genererLabyrinthe(grille, 15, 50, positionJoueur, posDrapeau);
     }
-    afficheResult(grille,coups);
-    return 0;
+    else if (choix == kChoixFichier)
+    {
+        if (!initJeuFichier("niveau1.yaml", grille, positionJoueur, posDrapeau))
+        {
+            cout << "Erreur : impossible de charger le niveau." << endl;
+            return 1;
+        }
+    }
+    else
+    {
+        cout << "Choix invalide." << endl;
+        return 1;
+    }
+        while(aGagne(positionJoueur,posDrapeau)==false) {
+            bougeJeton(grille, deplacement, positionJoueur, coups);
+        }
+        afficheResult(grille,coups);
+        return 0;
 }
