@@ -13,7 +13,7 @@ using namespace std;
 
 // Ces fonctions sont codées dans d'autres fichiers (jeu.cpp, labyrinthe.cpp
 // et affichage.cpp). On les déclare ici pour que main puisse les utiliser.
-void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup);
+void bougeJeton (matrice2D & mat, position & pos, ushort & nbCoup);
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & positionJoueur, position & posDrapeau);
 bool aGagne(position & pos, const position & posDrapeau);
 void afficheResult(const matrice2D & mat, ushort & nbCoup);
@@ -31,7 +31,6 @@ int main()
     matrice2D grille;
     position positionJoueur;
     position posDrapeau;
-    char deplacement = ' ';
     ushort coups = 0;
 
 while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le programme ne se termine pas
@@ -75,7 +74,7 @@ while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le prog
             // On recommence jusqu'à ce qu'il arrive sur le drapeau.
             while (aGagne(positionJoueur, posDrapeau) == false)
             {
-                bougeJeton(grille, deplacement, positionJoueur, coups);
+                bougeJeton(grille, positionJoueur, coups);
             }
 
             // Gagné ! On montre la grille finale avec le nombre de coups.
