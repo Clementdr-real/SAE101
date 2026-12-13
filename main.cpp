@@ -32,10 +32,12 @@ int main()
     position positionJoueur;
     position posDrapeau;
     ushort coups = 0;
+    char choixLvl;
+    char choix;
 
 while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le programme ne se termine pas
     guiMainMenu(); // afficher l'interface du menu principal
-    char choix = getch();
+    choix = getch();
     switch (choix) { //selon le choix du joueur il peut acceder a differentes choses dans le jeu
         case '1': //lire les regles
             cout << endl << "--- Regles du jeu ---" << endl << endl;
@@ -45,7 +47,7 @@ while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le prog
             coups = 0;
             cout << endl << "--- Niveaux principaux ---" << endl << endl;
             guiLevelMenu(); //afficher l'interface du menu des niveaux predefinis
-            char choixLvl = getch(); //le joueur peut maintenant choisir entre les differents niveaux
+            choixLvl = getch(); //le joueur peut maintenant choisir entre les differents niveaux
             switch (choixLvl) {
                 case '1': // le joueur a choisi le niveau 1
                     cout << endl << "--- Niveau 1 ---" << endl;
@@ -56,7 +58,7 @@ while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le prog
                         return 1;
                     }
                     else { //sinon lancer le jeu sur le niveau 1
-                        initJeuFichier("niveau1.yaml", grille, positionJoueur, posDrapeau);
+                        initJeuFichier("levels/niveau1.yaml", grille, positionJoueur, posDrapeau);
                     }
                     break;
                 case '0': //retour au menu principal
