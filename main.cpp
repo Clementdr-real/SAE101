@@ -17,6 +17,8 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbC
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & positionJoueur, position & posDrapeau);
 bool aGagne(position & pos, const position & posDrapeau);
 void afficheResult(const matrice2D & mat, ushort & nbCoup);
+void guiMainMenu();
+void guiLevelMenu();
 
 /**
  * @brief Lance une partie du début à la fin.
@@ -32,43 +34,40 @@ int main()
     char deplacement = ' ';
     ushort coups = 0;
 
-    // Au lancement, on demande au joueur comment il veut jouer : sur un
-    // labyrinthe créé au hasard (1) ou sur un niveau écrit dans un fichier (2).
-    // Si la touche n'est ni 1 ni 2, on arrête tout de suite.
-    cout << "1 : labyrinthe aleatoire" << endl;
-    cout << "2 : niveau depuis un fichier" << endl;
-    char choix = getch();
+while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le programme ne se termine pas
     guiMainMenu(); // afficher l'interface du menu principal
-while(choix!=5){ //tant que le joueur ne choisi pas de quitter le jeu, le programme ne se termine pas
-    switch choix { //selon le choix du joueur il peut acceder a differentes choses dans le jeu
-        case 1: //lire les regles
+    char choix = getch();
+    switch (choix) { //selon le choix du joueur il peut acceder a differentes choses dans le jeu
+        case '1': //lire les regles
             cout << endl << "--- Regles du jeu ---" << endl << endl;
             //afficher les regles du jeu quand elles seront faites
             break;
-        case 2: //niveaux prédéfinis
+        case '2': //niveaux prédéfinis
+            coups = 0;
             cout << endl << "--- Niveaux principaux ---" << endl << endl;
             guiLevelMenu(); //afficher l'interface du menu des niveaux predefinis
-            choix = getch(); //le joueur peut maintenant choisir entre les differents niveaux
-            switch choix {
-                case 1: // le joueur a choisi le niveau 1
+            char choixLvl = getch(); //le joueur peut maintenant choisir entre les differents niveaux
+            switch (choixLvl) {
+                case '1': // le joueur a choisi le niveau 1
                     cout << endl << "--- Niveau 1 ---" << endl;
                     // Si le fichier est introuvable ou mal écrit, la fonction renvoie false.
                     // On préfère s'arrêter ici plutôt que de jouer sur une grille vide.
-                    if (!initJeuFichier("niveau1.yaml", grille, positionJoueur, posDrapeau)){
+                    if (!initJeuFichier("levels/niveau1.yaml", grille, positionJoueur, posDrapeau)){
                         cout << "Erreur : impossible de charger le niveau." << endl;
                         return 1;
                     }
                     else { //sinon lancer le jeu sur le niveau 1
-                        initJeuFichier("niveau1.yaml", grille, positionJoueur, posDrapeau)
+                        initJeuFichier("niveau1.yaml", grille, positionJoueur, posDrapeau);
                     }
                     break;
-                case 0: //retour au menu principal
+                case '0': //retour au menu principal
                     break;
                 default:
                     cout << endl << "Choix invalide, recommencez." << endl;
             }
             break;
-        case 3: //le joueur a choisi de lan,cer un niveau aleatoire
+        case '3': //le joueur a choisi de lanncer un niveau aleatoire
+            coups = 0;
             cout << endl << "--- Niveau aleatoire ---" << endl << endl;
             genererLabyrinthe(grille, 15, 50, positionJoueur, posDrapeau);
             // La partie : à chaque tour, on affiche la grille, on lit une touche
@@ -82,11 +81,11 @@ while(choix!=5){ //tant que le joueur ne choisi pas de quitter le jeu, le progra
             // Gagné ! On montre la grille finale avec le nombre de coups.
             afficheResult(grille, coups);
             break;
-        case 4:
+        case '4':
             cout << endl << "--- Meilleurs scores ---" << endl << endl;
             //tableau des meilleurs scores a implementer
             break;
-        case 5: //sortie de la boucle while donc du programme
+        case '5': //sortie de la boucle while donc du programme
             cout << endl << "A bientot !" << endl;
             break;
         default:
