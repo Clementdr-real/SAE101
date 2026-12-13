@@ -29,12 +29,12 @@ void updateMat(matrice2D & mat, position & positionJoueur, int ordonnee, int abs
     mat[positionJoueur.abscisse][positionJoueur.ordonnee] = kSymboleJoueur1;
 }
 
-void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup)
+void bougeJeton (matrice2D & mat, position & pos, ushort & nbCoup)
 {
         clearScreen();
         afficheMatrice2D(mat);
         cout<<"saisir un deplacement (z q s d) : ";
-        deplacement = getch();
+        char deplacement = getch();
         position avant = pos;   // on retient où était le joueur
         if (deplacement=='z' || deplacement=='Z')
             updateMat(mat,pos,0,-1);
