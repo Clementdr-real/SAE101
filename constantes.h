@@ -9,10 +9,10 @@ const unsigned kJaune   (33);  ///<La couleur jaune
 const unsigned kBleu    (34);  ///<La couleur bleu
 const unsigned kMagenta (35);  ///<La couleur magenta
 const unsigned kCyan    (36);  ///<La couleur cyan
-const char kSymboleJoueur1 = 'X';  ///<Le joueur
-const char kSymboleArrivee = 'O';  ///<L'arrivée
-const char kVide           = ' ';  ///<Les cases vides, autrement dit le chemin
-const char kMur            = '#';  ///<Les murs
+const char kSymboleJoueur1 = 'X';  ///<Le symbole du joueur
+const char kSymboleArrivee = 'O';  ///<Le symbole de l'arrivée
+const char kVide           = ' ';  ///<Lele symbole des cases vides, autrement dit le chemin
+const char kMur            = '#';  ///<Le symbole des murs
 const char kChoixAleatoire = '1';  ///<La constante pour choisir la génération aléatoire des niveaux
 const char kChoixFichier   = '2';  ///<La constante pour choisir un fichier .yaml pour le labyrinthe
 
