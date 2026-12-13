@@ -1,7 +1,3 @@
-/**
- * @file main.cpp
- * @brief Le point de départ du jeu : on choisit un mode, puis on joue.
- */
 
 #include <iostream>
 #include "type.h"
@@ -20,10 +16,6 @@ void afficheResult(const matrice2D & mat, ushort & nbCoup);
 void guiMainMenu();
 void guiLevelMenu();
 
-/**
- * @brief Lance une partie du début à la fin.
- * @return 0 si tout s'est bien passé, 1 s'il y a eu un problème
- */
 int main()
 {
     // On prépare ce dont on a besoin pour jouer : la grille, l'endroit où
@@ -32,8 +24,8 @@ int main()
     position positionJoueur;
     position posDrapeau;
     ushort coups = 0;
-    char choixLvl;
-    char choix;
+    char choixLvl=0;
+    char choix=0;
 
 while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le programme ne se termine pas
     guiMainMenu(); // afficher l'interface du menu principal
@@ -70,7 +62,7 @@ while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le prog
         case '3': //le joueur a choisi de lanncer un niveau aleatoire
             coups = 0;
             cout << endl << "--- Niveau aleatoire ---" << endl << endl;
-            genererLabyrinthe(grille, 15, 50, positionJoueur, posDrapeau);
+            genererLabyrinthe(grille, 15, 51, positionJoueur, posDrapeau);
             // La partie : à chaque tour, on affiche la grille, on lit une touche
             // et on déplace le joueur si c'est possible (pas de mur devant lui).
             // On recommence jusqu'à ce qu'il arrive sur le drapeau.
