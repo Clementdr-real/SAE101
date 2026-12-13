@@ -13,5 +13,7 @@ const char kSymboleJoueur1 = 'X';
 const char kSymboleArrivee = 'O';
 const char kVide           = ' ';
 const char kMur            = '#';
+const char kChoixAleatoire = '1';
+const char kChoixFichier   = '2';
 
 #endif
