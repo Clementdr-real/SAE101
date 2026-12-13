@@ -38,36 +38,60 @@ int main()
     cout << "1 : labyrinthe aleatoire" << endl;
     cout << "2 : niveau depuis un fichier" << endl;
     char choix = getch();
+    guiMainMenu(); // afficher l'interface du menu principal
+while(choix!=5){ //tant que le joueur ne choisi pas de quitter le jeu, le programme ne se termine pas
+    switch choix { //selon le choix du joueur il peut acceder a differentes choses dans le jeu
+        case 1: //lire les regles
+            cout << endl << "--- Regles du jeu ---" << endl << endl;
+            //afficher les regles du jeu quand elles seront faites
+            break;
+        case 2: //niveaux prédéfinis
+            cout << endl << "--- Niveaux principaux ---" << endl << endl;
+            guiLevelMenu(); //afficher l'interface du menu des niveaux predefinis
+            choix = getch(); //le joueur peut maintenant choisir entre les differents niveaux
+            switch choix {
+                case 1: // le joueur a choisi le niveau 1
+                    cout << endl << "--- Niveau 1 ---" << endl;
+                    // Si le fichier est introuvable ou mal écrit, la fonction renvoie false.
+                    // On préfère s'arrêter ici plutôt que de jouer sur une grille vide.
+                    if (!initJeuFichier("niveau1.yaml", grille, positionJoueur, posDrapeau)){
+                        cout << "Erreur : impossible de charger le niveau." << endl;
+                        return 1;
+                    }
+                    else { //sinon lancer le jeu sur le niveau 1
+                        initJeuFichier("niveau1.yaml", grille, positionJoueur, posDrapeau)
+                    }
+                    break;
+                case 0: //retour au menu principal
+                    break;
+                default:
+                    cout << endl << "Choix invalide, recommencez." << endl;
+            }
+            break;
+        case 3: //le joueur a choisi de lan,cer un niveau aleatoire
+            cout << endl << "--- Niveau aleatoire ---" << endl << endl;
+            genererLabyrinthe(grille, 15, 50, positionJoueur, posDrapeau);
+            // La partie : à chaque tour, on affiche la grille, on lit une touche
+            // et on déplace le joueur si c'est possible (pas de mur devant lui).
+            // On recommence jusqu'à ce qu'il arrive sur le drapeau.
+            while (aGagne(positionJoueur, posDrapeau) == false)
+            {
+                bougeJeton(grille, deplacement, positionJoueur, coups);
+            }
 
-    if (choix == kChoixAleatoire)
-    {
-        genererLabyrinthe(grille, 15, 50, positionJoueur, posDrapeau);
+            // Gagné ! On montre la grille finale avec le nombre de coups.
+            afficheResult(grille, coups);
+            break;
+        case 4:
+            cout << endl << "--- Meilleurs scores ---" << endl << endl;
+            //tableau des meilleurs scores a implementer
+            break;
+        case 5: //sortie de la boucle while donc du programme
+            cout << endl << "A bientot !" << endl;
+            break;
+        default:
+            cout << endl << "Choix invalide, recommencez." << endl << endl;
     }
-    else if (choix == kChoixFichier)
-    {
-        // Si le fichier est introuvable ou mal écrit, la fonction renvoie false.
-        // On préfère s'arrêter ici plutôt que de jouer sur une grille vide.
-        if (!initJeuFichier("niveau1.yaml", grille, positionJoueur, posDrapeau))
-        {
-            cout << "Erreur : impossible de charger le niveau." << endl;
-            return 1;
-        }
-    }
-    else
-    {
-        cout << "Choix invalide." << endl;
-        return 1;
-    }
-
-    // La partie : à chaque tour, on affiche la grille, on lit une touche
-    // et on déplace le joueur si c'est possible (pas de mur devant lui).
-    // On recommence jusqu'à ce qu'il arrive sur le drapeau.
-    while (aGagne(positionJoueur, posDrapeau) == false)
-    {
-        bougeJeton(grille, deplacement, positionJoueur, coups);
-    }
-
-    // Gagné ! On montre la grille finale avec le nombre de coups.
-    afficheResult(grille, coups);
+}
     return 0;
 }
