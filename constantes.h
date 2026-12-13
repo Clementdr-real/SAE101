@@ -28,6 +28,6 @@ const char kMur            = '#';
 const char kChoixAleatoire = '1';
 //La constante pour choisir la génération aléatoire des niveaux
 const char kChoixFichier   = '2';
-//La constante pour choisir un fichier .yml pour le labyrinthe
+//La constante pour choisir un fichier .yaml pour le labyrinthe
 
 #endif
