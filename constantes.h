@@ -13,7 +13,5 @@ const char kSymboleJoueur1 = 'X';  ///<Le symbole du joueur
 const char kSymboleArrivee = 'O';  ///<Le symbole de l'arrivée
 const char kVide           = ' ';  ///<Lele symbole des cases vides, autrement dit le chemin
 const char kMur            = '#';  ///<Le symbole des murs
-const char kChoixAleatoire = '1';  ///<La constante pour choisir la génération aléatoire des niveaux
-const char kChoixFichier   = '2';  ///<La constante pour choisir un fichier .yaml pour le labyrinthe
 
 #endif
