@@ -35,6 +35,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbC
         afficheMatrice2D(mat);
         cout<<"saisir un deplacement (z q s d) : ";
         deplacement = getch();
+        position avant = pos;   // on retient où était le joueur
         if (deplacement=='z' || deplacement=='Z')
             updateMat(mat,pos,0,-1);
         if (deplacement=='q' || deplacement=='Q')
@@ -43,7 +44,8 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbC
             updateMat(mat,pos,1,0);
         if (deplacement=='s' || deplacement=='S')
             updateMat(mat,pos,0,1);
-        nbCoup+=1;
+        if (pos.abscisse != avant.abscisse || pos.ordonnee != avant.ordonnee)
+            nbCoup+=1;
 
 }
 
