@@ -68,6 +68,7 @@ char getch() {
 }
 
 void guiMainMenu(){
+    clearScreen();
     cout << "================================================" << endl;
     cout << "|                                              |" << endl;
     cout << "|          M E N U   P R I N C I P A L         |" << endl;
@@ -81,10 +82,11 @@ void guiMainMenu(){
     cout << "|      [5]  QUITTER                            |" << endl;
     cout << "|                                              |" << endl;
     cout << "================================================" << endl;
-    cout << "  Tapez votre choix (1-5) : ";
+    cout << "  Tapez votre choix (1-5) : " << endl;
 }
 
 void guiLevelMenu(){
+    clearScreen();
     cout << endl;
     cout << "================================================" << endl;
     cout << "|                                              |" << endl;
@@ -93,8 +95,50 @@ void guiLevelMenu(){
     cout << "================================================" << endl;
     cout << "|                                              |" << endl;
     cout << "|      [1]  NIVEAU 1                           |" << endl;
+    cout << "|      [2]  NIVEAU 2                           |" << endl;
+    cout << "|      [3]  NIVEAU 3                           |" << endl;
+    cout << "|      [4]  NIVEAU 4                           |" << endl;
+    cout << "|      [5]  NIVEAU 5                           |" << endl;
     cout << "|      [0]  RETOUR                             |" << endl;
     cout << "|                                              |" << endl;
     cout << "================================================" << endl;
-    cout << "  Tapez votre choix (0-1) : ";
+    cout << "  Tapez votre choix (0-5) : " << endl;
+}
+
+void guiRulesMenu(){
+    clearScreen();
+    cout << endl;
+    cout << "================================================" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|     R E G L E S      D U      J E U          |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "================================================" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|  blablablabla                                |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "================================================" << endl;
+}
+
+void guiLeaderboardMenu(){
+    clearScreen();
+    cout << endl;
+    cout << "================================================" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|              C L A S S E M E N T             |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "================================================" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|     " << "nom lu fichier ou qqch" << "                                         |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "|                                              |" << endl;
+    cout << "================================================" << endl;
 }

@@ -1,3 +1,7 @@
+/**
+ * @file main.cpp
+ * @brief Le point de départ du jeu : on choisit un mode, puis on joue.
+ */
 
 #include <iostream>
 #include "type.h"
@@ -15,7 +19,75 @@ bool aGagne(position & pos, const position & posDrapeau);
 void afficheResult(const matrice2D & mat, ushort & nbCoup);
 void guiMainMenu();
 void guiLevelMenu();
+void guiRulesMenu();
+void guiLeaderboardMenu();
 
+void jouerPartie(matrice2D & grille, position & positionJoueur, position & posDrapeau) {
+    ushort coups = 0;   // repart de zero a chaque partie
+    while (!aGagne(positionJoueur, posDrapeau)) {
+        bougeJeton(grille, positionJoueur, coups);
+    }
+    afficheResult(grille, coups);
+    cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
+    getch();   // attend une touche avant de continuer
+}
+
+void choixNiveau(matrice2D & grille, position & positionJoueur, position & posDrapeau){
+    char choixLvl=' ';
+
+        choixLvl = getch(); //le joueur peut maintenant choisir entre les differents niveaux
+        switch (choixLvl) {
+        case '1': // le joueur a choisi le niveau 1
+            if (!initJeuFichier("levels/niveau1.yaml", grille, positionJoueur, posDrapeau)){
+                cout << "Erreur : impossible de charger le niveau." << endl;
+            }
+            else { //sinon lancer le jeu sur le niveau 1
+                jouerPartie(grille, positionJoueur, posDrapeau);
+            }
+            break;
+        case '2': // le joueur a choisi le niveau 1
+            if (!initJeuFichier("levels/niveau2.yaml", grille, positionJoueur, posDrapeau)){
+                cout << "Erreur : impossible de charger le niveau." << endl;
+            }
+            else { //sinon lancer le jeu sur le niveau 1
+                jouerPartie(grille, positionJoueur, posDrapeau);
+            }
+            break;
+        case '3': // le joueur a choisi le niveau 1
+            if (!initJeuFichier("levels/niveau3.yaml", grille, positionJoueur, posDrapeau)){
+                cout << "Erreur : impossible de charger le niveau." << endl;
+            }
+            else { //sinon lancer le jeu sur le niveau 1
+                jouerPartie(grille, positionJoueur, posDrapeau);
+            }
+            break;
+        case '4': // le joueur a choisi le niveau 1
+            if (!initJeuFichier("levels/niveau4.yaml", grille, positionJoueur, posDrapeau)){
+                cout << "Erreur : impossible de charger le niveau." << endl;
+            }
+            else { //sinon lancer le jeu sur le niveau 1
+                jouerPartie(grille, positionJoueur, posDrapeau);
+            }
+            break;
+        case '5': // le joueur a choisi le niveau 1
+            if (!initJeuFichier("levels/niveau5.yaml", grille, positionJoueur, posDrapeau)){
+                cout << "Erreur : impossible de charger le niveau." << endl;
+            }
+            else { //sinon lancer le jeu sur le niveau 1
+                jouerPartie(grille, positionJoueur, posDrapeau);
+            }
+            break;
+        case '0': //retour au menu principal
+            break;
+        default:
+            cout << endl << "Choix invalide, recommencez." << endl;
+        }
+    }
+
+/**
+ * @brief Lance une partie du début à la fin.
+ * @return 0 si tout s'est bien passé, 1 s'il y a eu un problème
+ */
 int main()
 {
     // On prépare ce dont on a besoin pour jouer : la grille, l'endroit où
@@ -23,60 +95,28 @@ int main()
     matrice2D grille;
     position positionJoueur;
     position posDrapeau;
-    ushort coups = 0;
-    char choixLvl=0;
-    char choix=0;
+    char choix=' ';
 
 while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le programme ne se termine pas
     guiMainMenu(); // afficher l'interface du menu principal
     choix = getch();
     switch (choix) { //selon le choix du joueur il peut acceder a differentes choses dans le jeu
         case '1': //lire les regles
-            cout << endl << "--- Regles du jeu ---" << endl << endl;
-            //afficher les regles du jeu quand elles seront faites
+            guiRulesMenu();
             break;
         case '2': //niveaux prédéfinis
-            coups = 0;
-            cout << endl << "--- Niveaux principaux ---" << endl << endl;
             guiLevelMenu(); //afficher l'interface du menu des niveaux predefinis
-            choixLvl = getch(); //le joueur peut maintenant choisir entre les differents niveaux
-            switch (choixLvl) {
-                case '1': // le joueur a choisi le niveau 1
-                    cout << endl << "--- Niveau 1 ---" << endl;
-                    // Si le fichier est introuvable ou mal écrit, la fonction renvoie false.
-                    // On préfère s'arrêter ici plutôt que de jouer sur une grille vide.
-                    if (!initJeuFichier("levels/niveau1.yaml", grille, positionJoueur, posDrapeau)){
-                        cout << "Erreur : impossible de charger le niveau." << endl;
-                        return 1;
-                    }
-                    else { //sinon lancer le jeu sur le niveau 1
-                        initJeuFichier("levels/niveau1.yaml", grille, positionJoueur, posDrapeau);
-                    }
-                    break;
-                case '0': //retour au menu principal
-                    break;
-                default:
-                    cout << endl << "Choix invalide, recommencez." << endl;
-            }
+            choixNiveau(grille,positionJoueur,posDrapeau);
             break;
         case '3': //le joueur a choisi de lanncer un niveau aleatoire
-            coups = 0;
-            cout << endl << "--- Niveau aleatoire ---" << endl << endl;
             genererLabyrinthe(grille, 15, 51, positionJoueur, posDrapeau);
             // La partie : à chaque tour, on affiche la grille, on lit une touche
             // et on déplace le joueur si c'est possible (pas de mur devant lui).
             // On recommence jusqu'à ce qu'il arrive sur le drapeau.
-            while (aGagne(positionJoueur, posDrapeau) == false)
-            {
-                bougeJeton(grille, positionJoueur, coups);
-            }
-
-            // Gagné ! On montre la grille finale avec le nombre de coups.
-            afficheResult(grille, coups);
+            jouerPartie(grille, positionJoueur, posDrapeau);
             break;
         case '4':
-            cout << endl << "--- Meilleurs scores ---" << endl << endl;
-            //tableau des meilleurs scores a implementer
+            guiLeaderboardMenu();
             break;
         case '5': //sortie de la boucle while donc du programme
             cout << endl << "A bientot !" << endl;

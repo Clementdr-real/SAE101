@@ -9,9 +9,12 @@ SOURCES += \
         labyrinthe.cpp \
         jeu.cpp \
         chemin.cpp \
-        scores.cpp
+        scores.cpp \
 
 HEADERS += \
         type.h \
         constantes.h
+
+DISTFILES += \
+    levels/niveau1.yaml
 
