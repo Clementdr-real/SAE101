@@ -18,3 +18,4 @@ HEADERS += \
 DISTFILES += \
     levels/niveau1.yaml
 
+QMAKE_CXXFLAGS += -Wall -Wextra -pedantic

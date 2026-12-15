@@ -103,6 +103,8 @@ while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le prog
     switch (choix) { //selon le choix du joueur il peut acceder a differentes choses dans le jeu
         case '1': //lire les regles
             guiRulesMenu();
+            cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
+            getch();   // attend une touche avant de continuer
             break;
         case '2': //niveaux prédéfinis
             guiLevelMenu(); //afficher l'interface du menu des niveaux predefinis
@@ -117,6 +119,8 @@ while(choix!='5'){ //tant que le joueur ne choisi pas de quitter le jeu, le prog
             break;
         case '4':
             guiLeaderboardMenu();
+            cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
+            getch();   // attend une touche avant de continuer
             break;
         case '5': //sortie de la boucle while donc du programme
             cout << endl << "A bientot !" << endl;

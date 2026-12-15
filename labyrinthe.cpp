@@ -11,8 +11,7 @@ using namespace std;
 
 
 bool estValide(int lignePos, int colPos, unsigned nbLignes, unsigned nbColonnes) {
-    return (lignePos > 0 && lignePos < static_cast<int>(nbLignes) - 1 &&
-            colPos > 0 && colPos < static_cast<int>(nbColonnes) - 1);
+    return (lignePos > 0 && lignePos < static_cast<int>(nbLignes) - 1 && colPos > 0 && colPos < static_cast<int>(nbColonnes) - 1);
 }
 
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes,
