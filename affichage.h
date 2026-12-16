@@ -1,0 +1,17 @@
+#ifndef AFFICHAGE_H
+#define AFFICHAGE_H
+
+#include <iostream>
+
+#include "type.h"
+
+void clearScreen();
+void couleur(const unsigned & coul);
+void afficheMatrice2D (const matrice2D & mat, const parametres & params);
+void afficherTop10 (const vector<score> & listeScores);
+void guiLeaderboardMenu();
+void guiRulesMenu();
+void guiLevelMenu();
+void guiMainMenu();
+void guiLeaderboardSelectionMenu();
+#endif // AFFICHAGE_H
