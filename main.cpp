@@ -12,16 +12,19 @@ int main()
 {
     matrice2D grille;
     position positionJoueur;
+    position positionJoueur2;
     position posDrapeau;
     char deplacement=' ';
     ushort tours = 0;
+    ushort tours2 = 0;
     parametres params;
     string pseudo;
     string level;
-    vector<score> classement;//=chargerScores("scores.yaml");
+    vector<score> classement;
     initParams(params, "config.yaml");
     char choix=' ';
 
+    guiIntro();      // se termine quand le joueur a appuyé sur P
     while(choix!='0') {
         guiMainMenu(); // afficher l'interface du menu principal
         choix = getch();
@@ -90,6 +93,32 @@ int main()
                 break;
             }
             case '4':
+                ushort choixColonne;
+                ushort choixLigne;
+                cout << "Choisissez un nombre de colonnes supérieur a 5 : " << endl;
+                cin >> choixColonne;
+                if(choixColonne<5)
+                    choixColonne=5;
+
+                if(choixColonne%2==0)
+                    choixColonne+=1;
+
+                cout << endl << "Choisissez un nombre de lignes supérieur a 5 : " << endl;
+                cin >> choixLigne;
+
+                if(choixLigne<5)
+                    choixLigne=5;
+
+                if(choixLigne%2==0)
+                    choixLigne+=1;
+
+                //if (choixColonne<5 || choixLignes )
+                genererLabyrintheMulti(grille, choixColonne, choixLigne, positionJoueur, positionJoueur2, posDrapeau, params);
+                bougeJetonMulti(grille, deplacement, positionJoueur, positionJoueur2, posDrapeau, tours, tours2, params);
+                cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
+                tours=0;
+                tours2=0;
+                getch();
                 break;
             case '5':{
                 guiLeaderboardSelectionMenu(); //afficher l'interface du menu des niveaux predefinis
@@ -118,27 +147,3 @@ int main()
         }
     return 0;
     }
-
-  /*  //chargerScores("scores.yaml");
-    cout << "1 pour vrai niveau et 2 pour random";
-    cin >> choix;
-    if (choix==1){
-        if(!initJeuFichier("levels/level1.yaml",grille,positionJoueur,posDrapeau,params))
-            cout << "erreur" << endl;
-        else {
-            bougeJeton(grille, deplacement, positionJoueur, posDrapeau, tours, params);
-            cout << "bravo veuillez enregistrer votre pseudo dans le classement : " << endl;
-            cin >> pseudo;
-            level="niveau 1";
-            score nvScore={pseudo,tours,level};
-            ajouterScore (classement, nvScore);
-            sauvegarderScores ("scores.yaml", classement);
-            afficherTop10(classement);
-        }
-    }
-    else {
-        genererLabyrinthe(grille, 15, 50, positionJoueur, posDrapeau, params);
-        bougeJeton(grille, deplacement, positionJoueur, posDrapeau, tours, params);
-    }
-}
-*/

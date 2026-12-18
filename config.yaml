@@ -2,5 +2,10 @@ toucheHaut: z
 toucheBas: s
 toucheGauche: q
 toucheDroite: d
-symboleJoueur: V
+symboleJoueur: X
 symboleDrapeau: ?
+toucheHaut2: o
+toucheBas2: l
+toucheGauche2: k
+toucheDroite2: m
+symboleJoueur2: Y

@@ -1,5 +1,7 @@
 #include <iostream>
 #include <cctype>
+
+#include "jeu.h"
 #include "affichage.h"
 #include "constantes.h"
 
@@ -154,3 +156,94 @@ void guiLeaderboardSelectionMenu(){
     cout << "================================================" << endl;
     cout << "  Tapez votre choix (0-5) : " << endl;
 }
+
+void guiIntro(){
+    char touche;
+
+    clearScreen();
+    cout << "╔╦╗╦ ╦╔═╗  ╔═╗╔═╗╦  ╔═╗╔═╗╔╦╗╦╔═╗╦    ╔═╗╔═╗╦═╗╔═╗" << endl;
+    cout << " ║ ╠═╣║╣   ║  ║╣ ║  ║╣ ╚═╗ ║ ║╠═╣║    ║  ║ ║╠╦╝║╣ " << endl;
+    cout << " ╩ ╩ ╩╚═╝  ╚═╝╚═╝╩═╝╚═╝╚═╝ ╩ ╩╩ ╩╩═╝  ╚═╝╚═╝╩╚═╚═╝" << endl;
+    cout << endl << endl << "Appuyez sur Q pour passer à la suite ou sur D pour skip le prologue" << endl << endl;
+    do {                                   // on redemande tant que ce n'est pas Q
+        touche = toupper(getch());
+        if (touche != 'Q' && touche != 'D')
+            cout << "Mauvaise touche, réessaie" << endl;
+    } while (touche != 'Q' && touche !='D');
+    // ----- LORE -----
+    if (touche=='Q'){
+        clearScreen();
+        cout << "╔════════════════════════════════════════════════════════════╗" << endl;
+        cout << "║               ◆  2189 : LA CHUTE DU NOYAU  ◆               ║" << endl;
+        cout << "╠═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆╣" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "║ En 2189, plusieurs mystérieux objet venu du ciel           ║" << endl;
+        cout << "║ s'écrase sur Terre. Cet artefact, appelé le Noyau Céleste, ║" << endl;
+        cout << "║ possède des pouvoirs extraordinaires capables de modifier  ║" << endl;
+        cout << "║ les lois de la réalité.                                    ║" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "╚════════════════════════════════════════════════════════════╝" << endl;
+        cout << endl << "Appuyez sur une touche pour continuer..." << endl;
+        getch();
+
+        clearScreen();
+        cout << "╔════════════════════════════════════════════════════════════╗" << endl;
+        cout << "║                      ◆  LES PROFOS  ◆                      ║" << endl;
+        cout << "╠═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆╣" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "║ Rapidement, plusieurs individus prennent le contrôle des   ║" << endl;
+        cout << "║ objets et décident d'utiliser leurs pouvoir pour dominer   ║" << endl;
+        cout << "║ le monde. Ils forment une faction appelée les Profos.      ║" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "╚════════════════════════════════════════════════════════════╝" << endl;
+        cout << endl << "Appuyez sur une touche pour continuer..." << endl;
+        getch();
+
+        clearScreen();
+        cout << "╔════════════════════════════════════════════════════════════╗" << endl;
+        cout << "║                    ◆  LES VEILLEURS  ◆                     ║" << endl;
+        cout << "╠═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆╣" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "║ Face à cette menace, un groupe de résistants nommé les     ║" << endl;
+        cout << "║ Veilleurs se forme avec un objectif : détruire             ║" << endl;
+        cout << "║ tout les artefact et libérer l'humanité de son influence.  ║" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "╚════════════════════════════════════════════════════════════╝" << endl;
+        cout << endl << "Appuyez sur une touche pour continuer..." << endl;
+        getch();
+
+        clearScreen();
+        cout << "╔════════════════════════════════════════════════════════════╗" << endl;
+        cout << "║                    ◆  LE SANCTUAIRE  ◆                     ║" << endl;
+        cout << "╠═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆╣" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "║ Cependant, les Profos construisent des immenses labyrinthes║" << endl;
+        cout << "║ appelés les Sanctuaires, dans lesquels ils cachent les     ║" << endl;
+        cout << "║ Noyaux Célestes afin de les protéger des Veilleurs.        ║" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "╚════════════════════════════════════════════════════════════╝" << endl;
+        cout << endl << "Appuyez sur une touche pour continuer..." << endl;
+        getch();
+
+        clearScreen();
+        cout << "╔════════════════════════════════════════════════════════════╗" << endl;
+        cout << "║              ◆  2218 : LA GUERRE CONTINUE  ◆               ║" << endl;
+        cout << "╠═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆╣" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "║ Le monde est toujours divisé en deux factions.             ║" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "║ LES PROFOS : protéger les Noyaux Célestes et empêcher      ║" << endl;
+        cout << "║ quiconque de les récupérer.                                ║" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "║ LES VEILLEURS : infiltrer les Sanctuaires, récupérer       ║" << endl;
+        cout << "║ les artefacts et les détruire pour sauver le monde.        ║" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "║ La guerre continue à travers des affrontements dans les    ║" << endl;
+        cout << "║ labyrinthe.                                                ║" << endl;
+        cout << "║                                                            ║" << endl;
+        cout << "╚════════════════════════════════════════════════════════════╝" << endl;
+        cout << endl << "Appuyez sur une touche pour accéder au menu..." << endl;
+        getch();
+    }
+}
+

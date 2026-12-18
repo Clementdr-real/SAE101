@@ -41,18 +41,22 @@ map<string, char> chargerConfigYAML(const string & nomFichier, const map<string,
     return config;
     }
 
-void updateMat(matrice2D & mat, position & positionJoueur, int ordonnee, int abscisse, const parametres & params)
+void updateMat(matrice2D & mat, position & positionJoueur,const position & posDrapeau, int ordonnee, int abscisse, const parametres & params)
 {
     if ((abscisse < 0 && positionJoueur.abscisse == 0) ||
         (abscisse > 0 && positionJoueur.abscisse + abscisse >= mat.size()) ||
         (ordonnee < 0 && positionJoueur.ordonnee == 0) ||
         (ordonnee > 0 && positionJoueur.ordonnee + ordonnee >= mat[0].size()))
     {
-        return;
+        return; //ne bouge pas si en dehors du labyrihte
     }
 
+    char caseCible = mat[positionJoueur.abscisse + abscisse][positionJoueur.ordonnee + ordonnee];
+    bool cibleEstDrapeau = (positionJoueur.abscisse + abscisse == posDrapeau.abscisse && positionJoueur.ordonnee + ordonnee == posDrapeau.ordonnee);
+
     // Blocage si la case est un mur
-    if (mat[positionJoueur.abscisse + abscisse][positionJoueur.ordonnee + ordonnee] == params.symboleMur)
+    if (caseCible == params.symboleMur ||
+        (!cibleEstDrapeau && (caseCible == params.symboleJoueur || caseCible == params.symboleJoueur2)))   //fonction en travaux
     {
         return;
     }
@@ -73,13 +77,13 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, const positi
         position avant = pos;
         deplacement = getch();
         if (tolower(deplacement)==params.toucheHaut)
-            updateMat(mat,pos,0,-1,params);
+            updateMat(mat,pos,posDrapeau,0,-1,params);
         if (tolower(deplacement)==params.toucheGauche)
-            updateMat(mat,pos,-1,0,params);
+            updateMat(mat,pos,posDrapeau,-1,0,params);
         if (tolower(deplacement)==params.toucheDroite)
-            updateMat(mat,pos,1,0,params);
+            updateMat(mat,pos,posDrapeau,1,0,params);
         if (tolower(deplacement)==params.toucheBas)
-            updateMat(mat,pos,0,1,params);
+            updateMat(mat,pos,posDrapeau,0,1,params);
         if (pos.abscisse != avant.abscisse || pos.ordonnee != avant.ordonnee)
             nbCoup+=1;
     }
@@ -87,6 +91,47 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, const positi
     afficheMatrice2D(mat,params);
 
     cout <<nbCoup;
+}
+
+void bougeJetonMulti (matrice2D & mat, char deplacement, position & pos, position & pos2, const position & posDrapeau, ushort & nbCoup, ushort & nbCoup2, const parametres & params)
+{
+    while((pos.abscisse != posDrapeau.abscisse || pos.ordonnee != posDrapeau.ordonnee) || (pos2.abscisse != posDrapeau.abscisse || pos2.ordonnee != posDrapeau.ordonnee))
+    {
+        clearScreen();
+        parametres params2 = params;
+        params2.symboleJoueur  = params.symboleJoueur2;
+        params2.symboleJoueur2 = params.symboleJoueur;
+        afficheMatrice2D(mat,params);
+        cout<<"saisir un deplacement (a z e s) : ";
+        position avant = pos;
+        position avant2 = pos2;
+        deplacement = getch();
+        if (tolower(deplacement)==params.toucheHaut)
+            updateMat(mat,pos,posDrapeau,0,-1,params);
+        if (tolower(deplacement)==params.toucheGauche)
+            updateMat(mat,pos,posDrapeau,-1,0,params);
+        if (tolower(deplacement)==params.toucheDroite)
+            updateMat(mat,pos,posDrapeau,1,0,params);
+        if (tolower(deplacement)==params.toucheBas)
+            updateMat(mat,pos,posDrapeau,0,1,params);
+        if (pos.abscisse != avant.abscisse || pos.ordonnee != avant.ordonnee)
+            nbCoup+=1;
+
+        if (tolower(deplacement)==params2.toucheHaut2)
+            updateMat(mat,pos2,posDrapeau,0,-1,params2);
+        if (tolower(deplacement)==params2.toucheGauche2)
+            updateMat(mat,pos2,posDrapeau,-1,0,params2);
+        if (tolower(deplacement)==params2.toucheDroite2)
+            updateMat(mat,pos2,posDrapeau,1,0,params2);
+        if (tolower(deplacement)==params2.toucheBas2)
+            updateMat(mat,pos2,posDrapeau,0,1,params2);
+        if (pos2.abscisse != avant2.abscisse || pos2.ordonnee != avant2.ordonnee)
+            nbCoup2+=1;
+    }
+    clearScreen();
+    afficheMatrice2D(mat,params);
+
+    cout << "nombre de coups joueur " << params.symboleJoueur << " : " << nbCoup << endl << "nombre de coups joueur " << params.symboleJoueur2 << " : " << nbCoup2 << endl;
 }
 
 // Fonction POSIX pour lire un caractère sans Entrée et sans l'afficher
@@ -116,4 +161,9 @@ void initParams(parametres & params, const string & nomFichierConfig){
     params.symboleDrapeau = config["symboleDrapeau"];
     params.symboleMur     = config["symboleMur"];
     params.symboleVide    = config["symboleVide"];
+    params.toucheHaut2     = config["toucheHaut2"];
+    params.toucheBas2      = config["toucheBas2"];
+    params.toucheGauche2   = config["toucheGauche2"];
+    params.toucheDroite2   = config["toucheDroite2"];
+    params.symboleJoueur2  = config["symboleJoueur2"];
 }

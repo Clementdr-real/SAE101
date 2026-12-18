@@ -14,4 +14,5 @@ void guiRulesMenu();
 void guiLevelMenu();
 void guiMainMenu();
 void guiLeaderboardSelectionMenu();
+void guiIntro();
 #endif // AFFICHAGE_H

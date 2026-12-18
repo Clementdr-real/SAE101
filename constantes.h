@@ -16,14 +16,21 @@ const unsigned kMagenta (35);
 const unsigned kCyan    (36);
 
 const char kSymboleJoueur1 = 'X';
+const char kSymboleJoueur2 = 'Y';
 const char kSymboleArrivee = 'O';
 const char kVide           = ' ';
 const char kMur            = '#';
+const char kGarde          = 'M';
 
 const char kToucheHautDefaut   = 'z';
 const char kToucheBasDefaut    = 's';
-const char kToucheGaucheDefaut = 'q';
-const char kToucheDroiteDefaut = 'd';
+const char kToucheGaucheDefaut = 'a';
+const char kToucheDroiteDefaut = 'e';
+
+const char kToucheHautDefaut2   = 'o';
+const char kToucheBasDefaut2    = 'l';
+const char kToucheGaucheDefaut2 = 'k';
+const char kToucheDroiteDefaut2 = 'm';
 
 const map<string, char> kConfigDefaut = {
     {"toucheHaut",     kToucheHautDefaut},
@@ -31,9 +38,15 @@ const map<string, char> kConfigDefaut = {
     {"toucheGauche",   kToucheGaucheDefaut},
     {"toucheDroite",   kToucheDroiteDefaut},
     {"symboleJoueur",  kSymboleJoueur1},
+    {"symboleJoueur2", kSymboleJoueur2},
     {"symboleDrapeau", kSymboleArrivee},
     {"symboleMur",     kMur},
-    {"symboleVide",    kVide}
+    {"symboleVide",    kVide},
+    {"symboleGarde",   kGarde},
+    {"toucheHaut2",    kToucheHautDefaut2},
+    {"toucheBas2",     kToucheBasDefaut2},
+    {"toucheGauche2",  kToucheGaucheDefaut2},
+    {"toucheDroite2",  kToucheDroiteDefaut2}
 };
 
 #endif // CONSTANTES_H
