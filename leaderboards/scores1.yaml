@@ -8,6 +8,9 @@ scores:
   - pseudo: jeanfils
     nbCoups: 16
     niveau: niveau 1
+  - pseudo: non
+    nbCoups: 16
+    niveau: niveau 1
   - pseudo: Alice
     nbCoups: 18
     niveau: niveau1.yaml
@@ -26,6 +29,3 @@ scores:
   - pseudo: Bob
     nbCoups: 24
     niveau: niveau1.yaml
-  - pseudo: oui
-    nbCoups: 28
-    niveau: N I V E A U  1

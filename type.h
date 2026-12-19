@@ -40,7 +40,18 @@ struct parametres {
 struct score {
     string pseudo;
     unsigned nbCoups;
-    string niveau; // ex: "niveau1.yaml" ou "Aleatoire 11x11"
+    string niveau; // de forme "niveau1.yaml"
+};
+
+struct players{
+    ushort J1coups;
+    ushort J1malus;
+    ushort J1lives;
+    ushort J1score;
+    ushort J2coups;
+    ushort J2malus;
+    ushort J2lives;
+    ushort J2score;
 };
 
 #endif // TYPE_H

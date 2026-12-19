@@ -13,7 +13,7 @@ void clearScreen () {
 void couleur (const unsigned & coul) {
     cout << "\033[" << coul <<"m";
 }
-void afficheMatrice2D (const matrice2D & mat, const parametres & params){
+void afficheMatrice2D (const matrice2D & mat,players & joueurs, const parametres & params, char & choix){
     for(unsigned i=0;i<mat[0].size()+2;++i) cout<<'-';
     cout<< endl;
 
@@ -48,6 +48,20 @@ void afficheMatrice2D (const matrice2D & mat, const parametres & params){
 
     for(unsigned k=0 ; k<mat[0].size()+2;++k) cout<<"-";
     cout<<endl;
+
+    if (choix=='4'){
+        cout << "J1 : " << "    coups : " << joueurs.J1coups << "   malus : " << joueurs.J1malus << "   vies : ";
+        for(size_t i=0;i<joueurs.J1lives;++i) cout << "♥";
+        cout <<endl;
+        cout << "J2 : " << "    coups : " << joueurs.J2coups << "   malus : " << joueurs.J2malus << "  vies : ";
+        for(size_t i=0;i<joueurs.J2lives;++i) cout << "♥";
+        cout <<endl;
+    }
+    else {
+        cout << "coups : " << joueurs.J1coups << "  malus : " << joueurs.J1malus << "   vies : ";
+        for(size_t i=0;i<joueurs.J1lives;++i) cout << "♥";
+        cout << endl;
+    }
 }
 
 void afficherTop10 (const vector<score> & listeScores){

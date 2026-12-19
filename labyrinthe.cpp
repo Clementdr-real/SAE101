@@ -105,7 +105,7 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
                     static_cast<unsigned>(nouvelleLigne),
                     static_cast<unsigned>(nouvelleCol)
                 };
-                if (rand()%25+1>1)
+                if (rand()%100+1>15) //toutes les 2 cases vides, a 15% de chance de faire apparaitre un garde
                     labyrinthe[suivante.abscisse][suivante.ordonnee] = params.symboleVide;
                 else
                     labyrinthe[suivante.abscisse][suivante.ordonnee] = params.symboleGarde;

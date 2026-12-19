@@ -7,7 +7,7 @@
 
 void clearScreen();
 void couleur(const unsigned & coul);
-void afficheMatrice2D (const matrice2D & mat, const parametres & params);
+void afficheMatrice2D (const matrice2D & mat,players & joueurs, const parametres & params, char & choix);
 void afficherTop10 (const vector<score> & listeScores);
 void guiLeaderboardMenu();
 void guiRulesMenu();

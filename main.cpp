@@ -15,13 +15,13 @@ int main()
     position positionJoueur2;
     position posDrapeau;
     char deplacement=' ';
-    ushort tours = 0;
-    ushort tours2 = 0;
     parametres params;
+    players joueurs;
     string pseudo;
     string level;
     vector<score> classement;
     initParams(params, "config.yaml");
+    resetPlayers(joueurs);
     char choix=' ';
 
     guiIntro();      // se termine quand le joueur a appuyé sur P
@@ -49,16 +49,16 @@ int main()
                 }
                 else {
                     classement = chargerScores(nomFichierLb);
-                    bougeJeton(grille, deplacement, positionJoueur, posDrapeau, tours, params);
+                    bougeJeton(grille, deplacement,choix, positionJoueur, posDrapeau, joueurs, params);
                     cout << endl << "bravo veuillez enregistrer votre pseudo dans le classement : " << endl;
                     cin >> pseudo;
                     level=string("niveau ")+choixLvl;
-                    score nvScore={pseudo,tours,level};
+                    score nvScore={pseudo,joueurs.J1score,level};
                     ajouterScore (classement, nvScore);
                     sauvegarderScores (nomFichierLb, classement);
                     clearScreen();
                     afficherTop10(classement);
-                    tours=0;
+                    resetPlayers(joueurs);
                     cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
                     getch();
                 }
@@ -86,9 +86,9 @@ int main()
 
                 //if (choixColonne<5 || choixLignes )
                 genererLabyrinthe(grille, choixColonne, choixLigne, positionJoueur, posDrapeau, params);
-                bougeJeton(grille, deplacement, positionJoueur, posDrapeau, tours, params);
+                bougeJeton(grille, deplacement,choix, positionJoueur, posDrapeau, joueurs, params);
                 cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
-                tours=0;
+                resetPlayers(joueurs);
                 getch();
                 break;
             }
@@ -114,10 +114,9 @@ int main()
 
                 //if (choixColonne<5 || choixLignes )
                 genererLabyrintheMulti(grille, choixColonne, choixLigne, positionJoueur, positionJoueur2, posDrapeau, params);
-                bougeJetonMulti(grille, deplacement, positionJoueur, positionJoueur2, posDrapeau, tours, tours2, params);
+                bougeJetonMulti(grille, deplacement,choix, positionJoueur, positionJoueur2, posDrapeau, joueurs, params);
                 cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
-                tours=0;
-                tours2=0;
+                resetPlayers(joueurs);
                 getch();
                 break;
             case '5':{

@@ -1,4 +1,7 @@
 scores:
+  - pseudo: mtmtmtmt
+    nbCoups: 32
+    niveau: niveau 2
   - pseudo: mt
     nbCoups: 33
     niveau: niveau 2
