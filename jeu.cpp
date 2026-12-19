@@ -43,6 +43,7 @@ map<string, char> chargerConfigYAML(const string & nomFichier, const map<string,
 
 void updateMat(matrice2D & mat, position & positionJoueur,const position & posDrapeau, int ordonnee, int abscisse, players & joueurs, const parametres & params)
 {
+    // je lui ai mis en parametres la struct avec les vies malus ect pour pouvoir enlever les vies et mettre des malus si il attaque un garde
     if ((abscisse < 0 && positionJoueur.abscisse == 0) ||
         (abscisse > 0 && positionJoueur.abscisse + abscisse >= mat.size()) ||
         (ordonnee < 0 && positionJoueur.ordonnee == 0) ||
@@ -55,20 +56,26 @@ void updateMat(matrice2D & mat, position & positionJoueur,const position & posDr
     bool cibleEstDrapeau = (positionJoueur.abscisse + abscisse == posDrapeau.abscisse && positionJoueur.ordonnee + ordonnee == posDrapeau.ordonnee);
 
     // Blocage si la case est un mur
-    if (caseCible == params.symboleMur ||
-        (!cibleEstDrapeau && (caseCible == params.symboleJoueur || caseCible == params.symboleJoueur2)))   //fonction en travaux
+    if (caseCible == params.symboleMur ||(!cibleEstDrapeau && (caseCible == params.symboleJoueur || caseCible == params.symboleJoueur2)))
     {
         return;
     }
     else if (caseCible == params.symboleGarde){
-        if (rand()%100+1>=50)
+        if (rand()%100+1>=50) //1 chance sur 2 de gagner si il attaque un garde
             return;
+        // else if (choix='4' && ){
+            // joueurs.;
+        else {
+            joueurs.J1malus+=10;
+            joueurs.J1lives-=1;
+            }
+
     }
 
     mat[positionJoueur.abscisse][positionJoueur.ordonnee] = params.symboleVide;
     positionJoueur.abscisse += abscisse;
     positionJoueur.ordonnee += ordonnee;
-    mat[positionJoueur.abscisse][positionJoueur.ordonnee] = params.symboleJoueur;
+    mat[positionJoueur.abscisse][positionJoueur.ordonnee] = params.symboleJoueur; //enleve le precedent symbole du joueur dans le jeu et en ajoute un nouveau a l'endroit ou il s'est deplacé
 }
 
 void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos, const position & posDrapeau, players & joueurs, const parametres & params)
@@ -93,7 +100,7 @@ void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos
     }
     clearScreen();
     afficheMatrice2D(mat,joueurs,params,choix);
-    joueurs.J1score=joueurs.J1coups+joueurs.J1malus;
+    joueurs.J1score=joueurs.J1coups+joueurs.J1malus; // calcule le score en additionnant les malus au coups
     cout << "score du joueur : " << joueurs.J1score;
 }
 
@@ -106,7 +113,7 @@ void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position 
         params2.symboleJoueur  = params.symboleJoueur2;
         params2.symboleJoueur2 = params.symboleJoueur;
         afficheMatrice2D(mat,joueurs,params,choix);
-        cout<<"saisir un deplacement (a z e s) : ";
+        cout<<"saisir un deplacement (z q s d) pour J1 et (o k l m) pourrr J2 : ";
         position avant = pos;
         position avant2 = pos2;
         deplacement = getch();
@@ -132,9 +139,10 @@ void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position 
         if (pos2.abscisse != avant2.abscisse || pos2.ordonnee != avant2.ordonnee)
             joueurs.J2coups+=1;
     }
+
     clearScreen();
     afficheMatrice2D(mat,joueurs,params,choix);
-    joueurs.J1score=joueurs.J1coups+joueurs.J1malus;
+    joueurs.J1score=joueurs.J1coups+joueurs.J1malus;    //calcule les scores en fonction des coups et malus de chaque joueurs
     joueurs.J2score=joueurs.J2coups+joueurs.J2malus;
     cout << "score du joueur " << params.symboleJoueur << " : " << joueurs.J1score << endl << "score du joueur " << params.symboleJoueur2 << " : " << joueurs.J2coups << endl;
 }
@@ -173,7 +181,7 @@ void initParams(parametres & params, const string & nomFichierConfig){
     params.symboleJoueur2  = config["symboleJoueur2"];
 }
 
-void resetPlayers(players & joueurs){
+void resetPlayers(players & joueurs){ //fonction utile pour ne passs garder les scores vies coups etc des joueurs entre 2 parties
     joueurs.J1coups=0;
     joueurs.J1malus=0;
     joueurs.J1lives=3;

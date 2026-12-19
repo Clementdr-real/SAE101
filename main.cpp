@@ -52,7 +52,7 @@ int main()
                     bougeJeton(grille, deplacement,choix, positionJoueur, posDrapeau, joueurs, params);
                     cout << endl << "bravo veuillez enregistrer votre pseudo dans le classement : " << endl;
                     cin >> pseudo;
-                    level=string("niveau ")+choixLvl;
+                    level=string("niveau ")+choixLvl; // on concatene le numero du niveau avec le texte "niveau " pour le stokcer dans les scores
                     score nvScore={pseudo,joueurs.J1score,level};
                     ajouterScore (classement, nvScore);
                     sauvegarderScores (nomFichierLb, classement);
@@ -84,7 +84,6 @@ int main()
                 if(choixLigne%2==0)
                     choixLigne+=1;
 
-                //if (choixColonne<5 || choixLignes )
                 genererLabyrinthe(grille, choixColonne, choixLigne, positionJoueur, posDrapeau, params);
                 bougeJeton(grille, deplacement,choix, positionJoueur, posDrapeau, joueurs, params);
                 cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
@@ -122,9 +121,9 @@ int main()
             case '5':{
                 guiLeaderboardSelectionMenu(); //afficher l'interface du menu des niveaux predefinis
                 char choixLb=getch();
-                string nomFichierLb = string("leaderboards/scores") + choixLb + ".yaml";
+                string nomFichierLb = string("leaderboards/scores") + choixLb + ".yaml"; // ajoute le numero choisi entre les textes "leaderboards/scores" et ".yaml" pour ouvrir directement le fichier souhaité
                 classement = chargerScores(nomFichierLb);
-                if (choixLb!='0' && classement.size()>=1){
+                if (choixLb!='0' && classement.size()>=1){ //si on ne fait pas retour et que la taille du fichier chargé est superieure ou egale a 1 (pour ne pas afficher de classement vide)
                     afficherTop10(classement);
                     cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
                     getch();

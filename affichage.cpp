@@ -49,15 +49,15 @@ void afficheMatrice2D (const matrice2D & mat,players & joueurs, const parametres
     for(unsigned k=0 ; k<mat[0].size()+2;++k) cout<<"-";
     cout<<endl;
 
-    if (choix=='4'){
+    if (choix=='4'){ //choix =4 designe le choix du menu principal et 4 est le mode multijoueur
         cout << "J1 : " << "    coups : " << joueurs.J1coups << "   malus : " << joueurs.J1malus << "   vies : ";
-        for(size_t i=0;i<joueurs.J1lives;++i) cout << "♥";
+        for(size_t i=0;i<joueurs.J1lives;++i) cout << "♥"; //des boucles for qui affichent les symboles coeurs en focntion de la vie du joueur
         cout <<endl;
         cout << "J2 : " << "    coups : " << joueurs.J2coups << "   malus : " << joueurs.J2malus << "  vies : ";
         for(size_t i=0;i<joueurs.J2lives;++i) cout << "♥";
         cout <<endl;
     }
-    else {
+    else {  //si on est pas dans le mode multijoueur on n'affiche que les stats d'une seule personne
         cout << "coups : " << joueurs.J1coups << "  malus : " << joueurs.J1malus << "   vies : ";
         for(size_t i=0;i<joueurs.J1lives;++i) cout << "♥";
         cout << endl;
