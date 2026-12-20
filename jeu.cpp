@@ -39,7 +39,19 @@ map<string, char> chargerConfigYAML(const string & nomFichier, const map<string,
         }
         }
     return config;
+}
+
+void respawnSiMort(matrice2D & mat, position & pos, const position & depart, ushort & vies, ushort & malus, char symbole, const parametres & params)
+{
+    if (vies == 0)
+    {
+        mat[pos.abscisse][pos.ordonnee] = params.symboleVide;
+        pos = depart;
+        mat[pos.abscisse][pos.ordonnee] = symbole;
+        vies = 3;
+        malus+=30;
     }
+}
 
 void updateMat(matrice2D & mat, position & positionJoueur,const position & posDrapeau, int ordonnee, int abscisse, players & joueurs, const parametres & params)
 {
@@ -61,14 +73,14 @@ void updateMat(matrice2D & mat, position & positionJoueur,const position & posDr
         return;
     }
     else if (caseCible == params.symboleGarde){
-        if (rand()%100+1>=50) //1 chance sur 2 de gagner si il attaque un garde
-            return;
-        // else if (choix='4' && ){
-            // joueurs.;
-        else {
+        if (rand()%100+1>=70){ //70% de chances de gagner si il attaque un garde
             joueurs.J1malus+=10;
             joueurs.J1lives-=1;
+            return;
             }
+        // else if (choix='4' && ){
+            // joueurs.;
+
 
     }
 
@@ -80,6 +92,7 @@ void updateMat(matrice2D & mat, position & positionJoueur,const position & posDr
 
 void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos, const position & posDrapeau, players & joueurs, const parametres & params)
 {
+    const position depart = pos;
     while(pos.abscisse != posDrapeau.abscisse || pos.ordonnee != posDrapeau.ordonnee)
     {
         clearScreen();
@@ -97,6 +110,7 @@ void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos
             updateMat(mat,pos,posDrapeau,0,1,joueurs,params);
         if (pos.abscisse != avant.abscisse || pos.ordonnee != avant.ordonnee)
             joueurs.J1coups+=1;
+        respawnSiMort(mat, pos, depart, joueurs.J1lives, joueurs.J1malus, params.symboleJoueur, params);
     }
     clearScreen();
     afficheMatrice2D(mat,joueurs,params,choix);
@@ -106,6 +120,8 @@ void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos
 
 void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position & pos, position & pos2, const position & posDrapeau, players & joueurs, const parametres & params)
 {
+    const position depart = pos;
+    const position depart2 = pos2;
     while((pos.abscisse != posDrapeau.abscisse || pos.ordonnee != posDrapeau.ordonnee) || (pos2.abscisse != posDrapeau.abscisse || pos2.ordonnee != posDrapeau.ordonnee))
     {
         clearScreen();
@@ -138,6 +154,8 @@ void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position 
             updateMat(mat,pos2,posDrapeau,0,1,joueurs,params2);
         if (pos2.abscisse != avant2.abscisse || pos2.ordonnee != avant2.ordonnee)
             joueurs.J2coups+=1;
+        respawnSiMort(mat, pos,  depart,  joueurs.J1lives, joueurs.J1malus, params.symboleJoueur,  params);
+        respawnSiMort(mat, pos2, depart2, joueurs.J2lives,joueurs.J2malus, params.symboleJoueur2, params);
     }
 
     clearScreen();
@@ -192,3 +210,4 @@ void resetPlayers(players & joueurs){ //fonction utile pour ne passs garder les 
     joueurs.J2lives=3;
     joueurs.J2score=0;
 }
+
