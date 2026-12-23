@@ -22,6 +22,8 @@ const char kVide           = ' ';
 const char kMur            = '#';
 const char kGarde          = 'M';
 
+const char kHeal           = '+';
+
 const char kToucheHautDefaut   = 'z';
 const char kToucheBasDefaut    = 's';
 const char kToucheGaucheDefaut = 'a';

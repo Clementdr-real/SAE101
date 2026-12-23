@@ -22,7 +22,7 @@ void afficheMatrice2D (const matrice2D & mat,players & joueurs, const parametres
         cout<<"|";
         for(unsigned j=0;j<mat[i].size();++j)
         {
-            if(mat[i][j] == params.symboleJoueur)
+            if(mat[i][j] == params.symboleJoueur || mat[i][j] == params.symboleJoueur2)
             {
                 couleur(params.couleurJoueur);
                 cout<<mat[i][j];
@@ -40,6 +40,18 @@ void afficheMatrice2D (const matrice2D & mat,players & joueurs, const parametres
                 cout<<mat[i][j];
                 couleur(kReset);
             }
+            else if(mat[i][j]==params.symboleHeal)
+            {
+                couleur(params.couleurHeal);
+                cout<<mat[i][j];
+                couleur(kReset);
+            }
+            else if(mat[i][j]==params.symboleGarde)
+            {
+                couleur(params.couleurGarde);
+                cout<<mat[i][j];
+                couleur(kReset);
+            }
             else
                 cout<<mat[i][j];
         }
@@ -51,16 +63,22 @@ void afficheMatrice2D (const matrice2D & mat,players & joueurs, const parametres
 
     if (choix=='4'){ //choix =4 designe le choix du menu principal et 4 est le mode multijoueur
         cout << "J1 : " << "    coups : " << joueurs.J1coups << "   malus : " << joueurs.J1malus << "   vies : ";
+        couleur(params.couleurHeart);
         for(size_t i=0;i<joueurs.J1lives;++i) cout << "♥"; //des boucles for qui affichent les symboles coeurs en focntion de la vie du joueur
         cout <<endl;
+        couleur(kReset);
         cout << "J2 : " << "    coups : " << joueurs.J2coups << "   malus : " << joueurs.J2malus << "  vies : ";
+        couleur(params.couleurHeart);
         for(size_t i=0;i<joueurs.J2lives;++i) cout << "♥";
         cout <<endl;
+        couleur(kReset);
     }
     else {  //si on est pas dans le mode multijoueur on n'affiche que les stats d'une seule personne
         cout << "coups : " << joueurs.J1coups << "  malus : " << joueurs.J1malus << "   vies : ";
+        couleur(params.couleurHeart);
         for(size_t i=0;i<joueurs.J1lives;++i) cout << "♥";
         cout << endl;
+        couleur(kReset);
     }
 }
 

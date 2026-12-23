@@ -7,7 +7,7 @@
 using namespace std;
 
 map<string, char> chargerConfigYAML(const string & nomFichier,const map<string, char> & configDefaut);
-void updateMat(matrice2D & mat, position & positionJoueur,const position & posDrapeau, int ordonnee, int abscisse,players & joueurs, const parametres & params);
+void updateMat(matrice2D & mat, position & positionJoueur,const position & posDrapeau, int ordonnee, int abscisse, ushort & malus, ushort & lives, players & joueurs, const parametres & params);
 void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos, const position & posDrapeau, players & joueurs, const parametres & params);
 void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position & pos, position & pos2, const position & posDrapeau, players & joueurs, const parametres & params);
 char getch();

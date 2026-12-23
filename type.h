@@ -32,9 +32,15 @@ struct parametres {
     char symboleVide    = kVide;
     char symboleGarde   = kGarde;
 
+    char symboleHeal    = kHeal;
+
     unsigned couleurJoueur  = kRouge;
     unsigned couleurDrapeau = kBleu;
     unsigned couleurMur     = kMagenta;
+    unsigned couleurHeal    = kVert;
+    unsigned couleurGarde   = kCyan;
+    unsigned couleurHeart   = kRouge;
+
 };
 
 struct score {

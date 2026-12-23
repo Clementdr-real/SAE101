@@ -35,14 +35,12 @@ int main()
                 getch();   // attend une touche avant de continuer
                 break;
             case '2':{
+                while (choix!=0){
                 guiLevelMenu(); //afficher l'interface du menu des niveaux predefinis
                 char choixLvl=getch();
                 string nomFichierLvl = string("levels/level") + choixLvl + ".yaml";
                 string nomFichierLb = string("leaderboards/scores") + choixLvl + ".yaml";
-                if (choixLvl=='0'){
-                    break;
-                }
-                else if (!initJeuFichier(nomFichierLvl,grille,positionJoueur,posDrapeau,params)){
+                if (!initJeuFichier(nomFichierLvl,grille,positionJoueur,posDrapeau,params)){
                     cout << "erreur" << endl;
                     cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
                     getch();   // attend une touche avant de continuer
@@ -62,8 +60,9 @@ int main()
                     cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
                     getch();
                 }
+                }
                 break;
-            }
+                }
             case '3':{
                 ushort choixColonne;
                 ushort choixLigne;
@@ -91,22 +90,27 @@ int main()
                 getch();
                 break;
             }
-            case '4':
+            case '4':{
                 ushort choixColonne;
                 ushort choixLigne;
-                cout << "Choisissez un nombre de colonnes supérieur a 5 : " << endl;
-                cin >> choixColonne;
-                if(choixColonne<5 || !isdigit(choixLigne))
+                string saisie;
+                cout << "Choisissez un nombre de colonnes entre 5 et 99 : " << endl;
+                cin >> saisie;
+                if(!isdigit(saisie[0]) || saisie.size()>2 || stoi(saisie)<5)
                     choixColonne=5;
+                else
+                    choixColonne=stoi(saisie);
 
                 if(choixColonne%2==0)
                     choixColonne+=1;
 
-                cout << endl << "Choisissez un nombre de lignes supérieur a 5 : " << endl;
-                cin >> choixLigne;
+                cout << endl << "Choisissez un nombre de lignes entre 5 et 99 : " << endl;
+                cin >> saisie;
 
-                if(choixLigne<5 || !isdigit(choixLigne))
+                if(!isdigit(saisie[0]) || saisie.size()>2 || stoi(saisie)<5)
                     choixLigne=5;
+                else
+                    choixLigne=stoi(saisie);
 
                 if(choixLigne%2==0)
                     choixLigne+=1;
@@ -118,6 +122,7 @@ int main()
                 resetPlayers(joueurs);
                 getch();
                 break;
+            }
             case '5':{
                 guiLeaderboardSelectionMenu(); //afficher l'interface du menu des niveaux predefinis
                 char choixLb=getch();

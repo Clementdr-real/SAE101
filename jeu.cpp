@@ -53,9 +53,8 @@ void respawnSiMort(matrice2D & mat, position & pos, const position & depart, ush
     }
 }
 
-void updateMat(matrice2D & mat, position & positionJoueur,const position & posDrapeau, int ordonnee, int abscisse, players & joueurs, const parametres & params)
+void updateMat(matrice2D & mat, position & positionJoueur,const position & posDrapeau, int ordonnee, int abscisse, ushort & malus, ushort & lives, const parametres & params)
 {
-    // je lui ai mis en parametres la struct avec les vies malus ect pour pouvoir enlever les vies et mettre des malus si il attaque un garde
     if ((abscisse < 0 && positionJoueur.abscisse == 0) ||
         (abscisse > 0 && positionJoueur.abscisse + abscisse >= mat.size()) ||
         (ordonnee < 0 && positionJoueur.ordonnee == 0) ||
@@ -74,14 +73,13 @@ void updateMat(matrice2D & mat, position & positionJoueur,const position & posDr
     }
     else if (caseCible == params.symboleGarde){
         if (rand()%100+1>=70){ //70% de chances de gagner si il attaque un garde
-            joueurs.J1malus+=10;
-            joueurs.J1lives-=1;
+            malus+=10;
+            lives-=1;
             return;
             }
-        // else if (choix='4' && ){
-            // joueurs.;
-
-
+    }
+    else if(caseCible == params.symboleHeal){
+        lives+=1;
     }
 
     mat[positionJoueur.abscisse][positionJoueur.ordonnee] = params.symboleVide;
@@ -101,13 +99,13 @@ void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos
         position avant = pos;
         deplacement = getch();
         if (tolower(deplacement)==params.toucheHaut)
-            updateMat(mat,pos,posDrapeau,0,-1,joueurs,params);
+            updateMat(mat,pos,posDrapeau,0,-1, joueurs.J1malus, joueurs.J1lives,params);
         if (tolower(deplacement)==params.toucheGauche)
-            updateMat(mat,pos,posDrapeau,-1,0,joueurs,params);
+            updateMat(mat,pos,posDrapeau,-1,0,joueurs.J1malus, joueurs.J1lives,params);
         if (tolower(deplacement)==params.toucheDroite)
-            updateMat(mat,pos,posDrapeau,1,0,joueurs,params);
+            updateMat(mat,pos,posDrapeau,1,0,joueurs.J1malus, joueurs.J1lives,params);
         if (tolower(deplacement)==params.toucheBas)
-            updateMat(mat,pos,posDrapeau,0,1,joueurs,params);
+            updateMat(mat,pos,posDrapeau,0,1,joueurs.J1malus, joueurs.J1lives,params);
         if (pos.abscisse != avant.abscisse || pos.ordonnee != avant.ordonnee)
             joueurs.J1coups+=1;
         respawnSiMort(mat, pos, depart, joueurs.J1lives, joueurs.J1malus, params.symboleJoueur, params);
@@ -134,24 +132,24 @@ void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position 
         position avant2 = pos2;
         deplacement = getch();
         if (tolower(deplacement)==params.toucheHaut)
-            updateMat(mat,pos,posDrapeau,0,-1,joueurs,params);
+            updateMat(mat,pos,posDrapeau,0,-1,joueurs.J1malus, joueurs.J1lives,params);
         if (tolower(deplacement)==params.toucheGauche)
-            updateMat(mat,pos,posDrapeau,-1,0,joueurs,params);
+            updateMat(mat,pos,posDrapeau,-1,0,joueurs.J1malus, joueurs.J1lives,params);
         if (tolower(deplacement)==params.toucheDroite)
-            updateMat(mat,pos,posDrapeau,1,0,joueurs,params);
+            updateMat(mat,pos,posDrapeau,1,0,joueurs.J1malus, joueurs.J1lives,params);
         if (tolower(deplacement)==params.toucheBas)
-            updateMat(mat,pos,posDrapeau,0,1,joueurs,params);
+            updateMat(mat,pos,posDrapeau,0,1,joueurs.J1malus, joueurs.J1lives,params);
         if (pos.abscisse != avant.abscisse || pos.ordonnee != avant.ordonnee)
             joueurs.J1coups+=1;
 
         if (tolower(deplacement)==params2.toucheHaut2)
-            updateMat(mat,pos2,posDrapeau,0,-1,joueurs,params2);
+            updateMat(mat,pos2,posDrapeau,0,-1,joueurs.J2malus, joueurs.J2lives,params2);
         if (tolower(deplacement)==params2.toucheGauche2)
-            updateMat(mat,pos2,posDrapeau,-1,0,joueurs,params2);
+            updateMat(mat,pos2,posDrapeau,-1,0,joueurs.J2malus, joueurs.J2lives,params2);
         if (tolower(deplacement)==params2.toucheDroite2)
-            updateMat(mat,pos2,posDrapeau,1,0,joueurs,params2);
+            updateMat(mat,pos2,posDrapeau,1,0,joueurs.J2malus, joueurs.J2lives,params2);
         if (tolower(deplacement)==params2.toucheBas2)
-            updateMat(mat,pos2,posDrapeau,0,1,joueurs,params2);
+            updateMat(mat,pos2,posDrapeau,0,1,joueurs.J2malus, joueurs.J2lives,params2);
         if (pos2.abscisse != avant2.abscisse || pos2.ordonnee != avant2.ordonnee)
             joueurs.J2coups+=1;
         respawnSiMort(mat, pos,  depart,  joueurs.J1lives, joueurs.J1malus, params.symboleJoueur,  params);
