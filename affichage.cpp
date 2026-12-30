@@ -13,7 +13,26 @@ void clearScreen () {
 void couleur (const unsigned & coul) {
     cout << "\033[" << coul <<"m";
 }
-void afficheMatrice2D (const matrice2D & mat,players & joueurs, const parametres & params, char & choix){
+
+bool estVisible(int i, int j, const position & pos, int rayon)
+{
+    int ligneJoueur   = pos.abscisse;
+    int colonneJoueur = pos.ordonnee;
+
+    bool bonneLigne   = i >= ligneJoueur - rayon   && i <= ligneJoueur + rayon;
+    bool bonneColonne = j >= colonneJoueur - rayon && j <= colonneJoueur + rayon;
+
+    return bonneLigne && bonneColonne;
+}
+
+void afficheMatrice2D (const matrice2D & mat, players & joueurs, const parametres & params, char & choix, const cycleJourNuit & cycle, const position & pos1, const position & pos2){
+    int rayon;
+
+    if (cycle.estJour)
+        rayon = kRayonJour;
+    else
+        rayon = kRayonNuit;
+
     for(unsigned i=0;i<mat[0].size()+2;++i) cout<<'-';
     cout<< endl;
 
@@ -22,7 +41,12 @@ void afficheMatrice2D (const matrice2D & mat,players & joueurs, const parametres
         cout<<"|";
         for(unsigned j=0;j<mat[i].size();++j)
         {
-            if(mat[i][j] == params.symboleJoueur || mat[i][j] == params.symboleJoueur2)
+            
+            if (!estVisible(i, j, pos1, rayon) && !estVisible(i, j, pos2, rayon))
+            {
+                cout << kBrouillard;
+            }
+            else if (mat[i][j] == params.symboleJoueur || mat[i][j] == params.symboleJoueur2)
             {
                 couleur(params.couleurJoueur);
                 cout<<mat[i][j];

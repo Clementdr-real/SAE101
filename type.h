@@ -60,4 +60,5 @@ struct players{
     ushort J2score;
 };
 
+
 #endif // TYPE_H

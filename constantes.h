@@ -34,6 +34,12 @@ const char kToucheBasDefaut2    = 'l';
 const char kToucheGaucheDefaut2 = 'k';
 const char kToucheDroiteDefaut2 = 'm';
 
+
+const unsigned kDureeCycle = 10;
+const unsigned kRayonJour  = 30;
+const unsigned kRayonNuit  = 3;
+const char     kBrouillard = '?';
+
 const map<string, char> kConfigDefaut = {
     {"toucheHaut",     kToucheHautDefaut},
     {"toucheBas",      kToucheBasDefaut},

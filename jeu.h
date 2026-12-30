@@ -14,4 +14,6 @@ char getch();
 void initParams(parametres & params, const string & nomFichierConfig);
 void resetPlayers(players & joueurs);
 void respawnSiMort(matrice2D & mat, position & pos, const position & depart, ushort & vies, ushort & malus, char symbole, const parametres & params);
+
+void avancerCycle(cycleJourNuit & cycle);
 #endif // JEU_H

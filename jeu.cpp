@@ -88,13 +88,21 @@ void updateMat(matrice2D & mat, position & positionJoueur,const position & posDr
     mat[positionJoueur.abscisse][positionJoueur.ordonnee] = params.symboleJoueur; //enleve le precedent symbole du joueur dans le jeu et en ajoute un nouveau a l'endroit ou il s'est deplacé
 }
 
+void avancerCycle(cycleJourNuit & cycle)
+{
+    ++cycle.nbTours;
+    if (cycle.nbTours % kDureeCycle == 0)
+        cycle.estJour = !cycle.estJour;
+}
+
 void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos, const position & posDrapeau, players & joueurs, const parametres & params)
 {
     const position depart = pos;
+    cycleJourNuit cycle;
     while(pos.abscisse != posDrapeau.abscisse || pos.ordonnee != posDrapeau.ordonnee)
     {
         clearScreen();
-        afficheMatrice2D(mat,joueurs,params,choix);
+        afficheMatrice2D(mat, joueurs, params, choix, cycle, pos, pos);;
         cout<<"saisir un deplacement (a z e s) : ";
         position avant = pos;
         deplacement = getch();
@@ -107,11 +115,14 @@ void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos
         if (tolower(deplacement)==params.toucheBas)
             updateMat(mat,pos,posDrapeau,0,1,joueurs.J1malus, joueurs.J1lives,params);
         if (pos.abscisse != avant.abscisse || pos.ordonnee != avant.ordonnee)
-            joueurs.J1coups+=1;
+        {
+            joueurs.J1coups += 1;
+            avancerCycle(cycle);
+        }
         respawnSiMort(mat, pos, depart, joueurs.J1lives, joueurs.J1malus, params.symboleJoueur, params);
     }
     clearScreen();
-    afficheMatrice2D(mat,joueurs,params,choix);
+    afficheMatrice2D(mat, joueurs, params, choix, cycle, pos, pos);;
     joueurs.J1score=joueurs.J1coups+joueurs.J1malus; // calcule le score en additionnant les malus au coups
     cout << "score du joueur : " << joueurs.J1score;
 }
@@ -120,13 +131,14 @@ void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position 
 {
     const position depart = pos;
     const position depart2 = pos2;
+    cycleJourNuit cycle;
     while((pos.abscisse != posDrapeau.abscisse || pos.ordonnee != posDrapeau.ordonnee) || (pos2.abscisse != posDrapeau.abscisse || pos2.ordonnee != posDrapeau.ordonnee))
     {
         clearScreen();
         parametres params2 = params;
         params2.symboleJoueur  = params.symboleJoueur2;
         params2.symboleJoueur2 = params.symboleJoueur;
-        afficheMatrice2D(mat,joueurs,params,choix);
+        afficheMatrice2D(mat, joueurs, params, choix, cycle, pos, pos2);;
         cout<<"saisir un deplacement (z q s d) pour J1 et (o k l m) pourrr J2 : ";
         position avant = pos;
         position avant2 = pos2;
@@ -151,13 +163,16 @@ void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position 
         if (tolower(deplacement)==params2.toucheBas2)
             updateMat(mat,pos2,posDrapeau,0,1,joueurs.J2malus, joueurs.J2lives,params2);
         if (pos2.abscisse != avant2.abscisse || pos2.ordonnee != avant2.ordonnee)
-            joueurs.J2coups+=1;
+        {
+            joueurs.J2coups += 1;
+            avancerCycle(cycle);
+        }
         respawnSiMort(mat, pos,  depart,  joueurs.J1lives, joueurs.J1malus, params.symboleJoueur,  params);
         respawnSiMort(mat, pos2, depart2, joueurs.J2lives,joueurs.J2malus, params.symboleJoueur2, params);
     }
 
     clearScreen();
-    afficheMatrice2D(mat,joueurs,params,choix);
+    afficheMatrice2D(mat, joueurs, params, choix, cycle, pos, pos2);;
     joueurs.J1score=joueurs.J1coups+joueurs.J1malus;    //calcule les scores en fonction des coups et malus de chaque joueurs
     joueurs.J2score=joueurs.J2coups+joueurs.J2malus;
     cout << "score du joueur " << params.symboleJoueur << " : " << joueurs.J1score << endl << "score du joueur " << params.symboleJoueur2 << " : " << joueurs.J2coups << endl;
