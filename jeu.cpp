@@ -175,7 +175,7 @@ void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position 
     afficheMatrice2D(mat, joueurs, params, choix, cycle, pos, pos2);;
     joueurs.J1score=joueurs.J1coups+joueurs.J1malus;    //calcule les scores en fonction des coups et malus de chaque joueurs
     joueurs.J2score=joueurs.J2coups+joueurs.J2malus;
-    cout << "score du joueur " << params.symboleJoueur << " : " << joueurs.J1score << endl << "score du joueur " << params.symboleJoueur2 << " : " << joueurs.J2coups << endl;
+    cout << "score du joueur " << params.symboleJoueur << " : " << joueurs.J1score << endl << "score du joueur " << params.symboleJoueur2 << " : " << joueurs.J2score << endl;
 }
 
 // Fonction POSIX de M. Casali pour lire un caractère sans Entrée et sans l'afficher

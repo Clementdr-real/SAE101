@@ -41,7 +41,7 @@ int main()
                 string nomFichierLvl = string("levels/level") + choixLvl + ".yaml";
                 string nomFichierLb = string("leaderboards/scores") + choixLvl + ".yaml";
                 if (!initJeuFichier(nomFichierLvl,grille,positionJoueur,posDrapeau,params)){
-                    cout << "erreur" << endl;
+                    cout << "erreur, veuillez mettre le bon repertoire de travail dans projet>parametres d'execution>repertoir de travail" << endl;
                     cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
                     getch();   // attend une touche avant de continuer
                 }
@@ -68,7 +68,7 @@ int main()
                 ushort choixLigne;
                 cout << "Choisissez un nombre de colonnes supérieur a 5 : " << endl;
                 cin >> choixColonne;
-                if(choixColonne<5 || choixColonne>99)
+                if((choixColonne<5) || (choixColonne>99))
                     choixColonne=5;
 
                 if(choixColonne%2==0)
@@ -77,7 +77,7 @@ int main()
                 cout << endl << "Choisissez un nombre de lignes supérieur a 5 : " << endl;
                 cin >> choixLigne;
 
-                if(choixLigne<5 || choixColonne>99)
+                if((choixLigne<5) || (choixColonne>99))
                     choixLigne=5;
 
                 if(choixLigne%2==0)
@@ -96,7 +96,7 @@ int main()
                 string saisie;
                 cout << "Choisissez un nombre de colonnes entre 5 et 99 : " << endl;
                 cin >> saisie;
-                if(!isdigit(saisie[0]) || saisie.size()>2 || stoi(saisie)<5)
+                if(!isdigit(saisie[0]) || saisie.size()>2 || stoi(saisie)<5) // si le 1 charactere de la string est pas un chiffre ou si taille>2 (plus de 99) ou si le chiffre < 5
                     choixColonne=5;
                 else
                     choixColonne=stoi(saisie);
