@@ -7,7 +7,7 @@
 
 void clearScreen();
 void couleur(const unsigned & coul);
-void afficheMatrice2D (const matrice2D & mat, players & joueurs, const parametres & params, char & choix, const cycleJourNuit & cycle, const position & pos1, const position & pos2)
+void afficheMatrice2D (const matrice2D & mat, players & joueurs, const parametres & params, char & choix, const cycleJourNuit & cycle, const position & pos1, const position & pos2);
 void afficherTop10 (const vector<score> & listeScores);
 void guiLeaderboardMenu();
 void guiRulesMenu();
@@ -16,5 +16,5 @@ void guiMainMenu();
 void guiLeaderboardSelectionMenu();
 void guiIntro();
 
-bool estVisible(unsigned i, unsigned j, const position & pos, unsigned rayon)
+bool estVisible(int i, int j, const position & pos, int rayon);
 #endif // AFFICHAGE_H

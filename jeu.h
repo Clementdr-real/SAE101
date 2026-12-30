@@ -11,9 +11,10 @@ void updateMat(matrice2D & mat, position & positionJoueur,const position & posDr
 void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos, const position & posDrapeau, players & joueurs, const parametres & params);
 void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position & pos, position & pos2, const position & posDrapeau, players & joueurs, const parametres & params);
 char getch();
+void avancerCycle(cycleJourNuit & cycle);
 void initParams(parametres & params, const string & nomFichierConfig);
 void resetPlayers(players & joueurs);
 void respawnSiMort(matrice2D & mat, position & pos, const position & depart, ushort & vies, ushort & malus, char symbole, const parametres & params);
 
-void avancerCycle(cycleJourNuit & cycle);
+
 #endif // JEU_H

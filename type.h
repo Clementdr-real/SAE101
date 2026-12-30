@@ -26,11 +26,16 @@ struct parametres {
     char toucheDroite2 = kToucheDroiteDefaut2; // ex: 'e'
 
     char symboleJoueur  = kSymboleJoueur1;
-    char symboleJoueur2  = kSymboleJoueur2;
+    char symboleJoueur2 = kSymboleJoueur2;
     char symboleDrapeau = kSymboleArrivee;
     char symboleMur     = kMur;
     char symboleVide    = kVide;
     char symboleGarde   = kGarde;
+
+    unsigned dureeCycle      = kDureeCycle;
+    unsigned tailleRayonJour = kRayonJour;
+    unsigned tailleRayonNuit = kRayonNuit;
+    char symboleBrouillard   = kBrouillard;
 
     char symboleHeal    = kHeal;
 
@@ -58,6 +63,12 @@ struct players{
     ushort J2malus;
     ushort J2lives;
     ushort J2score;
+};
+
+struct cycleJourNuit
+{
+    bool estJour = true;
+    unsigned nbTours = 0;
 };
 
 

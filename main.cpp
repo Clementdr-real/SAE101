@@ -68,7 +68,7 @@ int main()
                 ushort choixLigne;
                 cout << "Choisissez un nombre de colonnes supérieur a 5 : " << endl;
                 cin >> choixColonne;
-                if(choixColonne<5 || !isdigit(choixLigne))
+                if(choixColonne<5 || choixColonne>99)
                     choixColonne=5;
 
                 if(choixColonne%2==0)
@@ -77,7 +77,7 @@ int main()
                 cout << endl << "Choisissez un nombre de lignes supérieur a 5 : " << endl;
                 cin >> choixLigne;
 
-                if(choixLigne<5 || !isdigit(choixLigne))
+                if(choixLigne<5 || choixColonne>99)
                     choixLigne=5;
 
                 if(choixLigne%2==0)
