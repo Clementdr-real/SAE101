@@ -233,10 +233,11 @@ void guiIntro(){
         cout << "║               ◆  2189 : LA CHUTE DU NOYAU  ◆               ║" << endl;
         cout << "╠═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆╣" << endl;
         cout << "║                                                            ║" << endl;
-        cout << "║ En 2189, plusieurs mystérieux objet venu du ciel           ║" << endl;
-        cout << "║ s'écrase sur Terre. Cet artefact, appelé le Noyau Céleste, ║" << endl;
-        cout << "║ possède des pouvoirs extraordinaires capables de modifier  ║" << endl;
-        cout << "║ les lois de la réalité.                                    ║" << endl;
+        cout << "║ En 2189, plusieurs mystérieux objets venus du ciel         ║" << endl;
+        cout << "║ s'écrasent sur Terre. parmi ces artefacts un se fait       ║" << endl;
+        cout << "║ plus remarquer que les autres, le Noyau Céleste. Il possède║" << endl;
+        cout << "║ des pouvoirs extraordinaires capables de modifier les lois ║" << endl;
+        cout << "║de la réalité.                                              ║" << endl;
         cout << "║                                                            ║" << endl;
         cout << "╚════════════════════════════════════════════════════════════╝" << endl;
         cout << endl << "Appuyez sur une touche pour continuer..." << endl;
@@ -260,9 +261,9 @@ void guiIntro(){
         cout << "║                    ◆  LES VEILLEURS  ◆                     ║" << endl;
         cout << "╠═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆╣" << endl;
         cout << "║                                                            ║" << endl;
-        cout << "║ Face à cette menace, un groupe de résistants nommé les     ║" << endl;
-        cout << "║ Veilleurs se forme avec un objectif : détruire             ║" << endl;
-        cout << "║ tout les artefact et libérer l'humanité de son influence.  ║" << endl;
+        cout << "║ Face à cette menace, un groupe de résistants nommé         ║" << endl;
+        cout << "║ les Veilleurs se forme avec un objectif : détruire         ║" << endl;
+        cout << "║ tout les artefacts et libérer l'humanité de leur influence.║" << endl;
         cout << "║                                                            ║" << endl;
         cout << "╚════════════════════════════════════════════════════════════╝" << endl;
         cout << endl << "Appuyez sur une touche pour continuer..." << endl;
@@ -273,7 +274,7 @@ void guiIntro(){
         cout << "║                    ◆  LE SANCTUAIRE  ◆                     ║" << endl;
         cout << "╠═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆═◆╣" << endl;
         cout << "║                                                            ║" << endl;
-        cout << "║ Cependant, les Profos construisent des immenses labyrinthes║" << endl;
+        cout << "║ Cependant, les Profos construisent d'immenses labyrinthes  ║" << endl;
         cout << "║ appelés les Sanctuaires, dans lesquels ils cachent les     ║" << endl;
         cout << "║ Noyaux Célestes afin de les protéger des Veilleurs.        ║" << endl;
         cout << "║                                                            ║" << endl;
