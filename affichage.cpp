@@ -175,7 +175,7 @@ void guiRulesMenu(){
     cout << "| -Malus : 10 de malus quand on perd une vie   |" << endl;
     cout << "|          30 de malus quand on perd notre     |" << endl;
     cout << "|          derniere vie                        |" << endl;
-    cout << "|                                              |" << endl;
+    cout << "| -Jour nuit :                                            |" << endl;
     cout << "|                                              |" << endl;
     cout << "|                                              |" << endl;
     cout << "================================================" << endl;
