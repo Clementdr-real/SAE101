@@ -117,7 +117,7 @@ int main()
                     choixLigne+=1;
 
                 //if (choixColonne<5 || choixLignes )
-                genererLabyrintheMulti(grille, choixColonne, choixLigne, positionJoueur, positionJoueur2, posDrapeau, params);
+                genererLabyrintheMulti(grille, choixLigne, choixColonne, positionJoueur, positionJoueur2, posDrapeau, params);
                 bougeJetonMulti(grille, deplacement,choix, positionJoueur, positionJoueur2, posDrapeau, joueurs, params);
                 cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
                 resetPlayers(joueurs);
