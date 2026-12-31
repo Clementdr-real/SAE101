@@ -3,7 +3,7 @@ toucheBas: s
 toucheGauche: q
 toucheDroite: d
 symboleJoueur: X
-symboleDrapeau: ?
+symboleDrapeau: P
 toucheHaut2: o
 toucheBas2: l
 toucheGauche2: k
