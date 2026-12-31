@@ -139,7 +139,7 @@ void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position 
         params2.symboleJoueur  = params.symboleJoueur2;
         params2.symboleJoueur2 = params.symboleJoueur;
         afficheMatrice2D(mat, joueurs, params, choix, cycle, pos, pos2);;
-        cout<<"saisir un deplacement (z q s d) pour J1 et (o k l m) pourrr J2 : ";
+        cout<<"saisir un deplacement (z q s d) pour J1 et (o k l m) pour J2 : ";
         position avant = pos;
         position avant2 = pos2;
         deplacement = getch();
