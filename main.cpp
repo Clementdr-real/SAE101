@@ -133,7 +133,7 @@ int main()
                     cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
                     getch();
                 }
-                else if (choixLb==0){
+                else if (choixLb=='0'){
                     break;
                 }
                 else {
