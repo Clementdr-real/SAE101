@@ -95,6 +95,33 @@ void avancerCycle(cycleJourNuit & cycle)
         cycle.estJour = !cycle.estJour;
 }
 
+void deplacerGardes(matrice2D & grille, const parametres & params){
+    vector<position> gardes;
+    for (size_t i=0; i < grille.size(); ++i)
+        for (size_t j=0; j < grille[i].size(); ++j) //on parcour toute la grille case par case
+            if (grille[i][j] == params.symboleGarde) //si il ya un garde sur la case
+                gardes.push_back({i, j});  //on ajoute leurs positions a la fin du vecteur
+
+    for (size_t i=0; i<gardes.size(); ++i)
+    {
+        unsigned ligne = gardes[i].abscisse;    // position actuelle du garde
+        unsigned col = gardes[i].ordonnee;
+
+        int direction = rand() % 4;
+        if (direction == 0) ligne = ligne - 1;        // haut
+        if (direction == 1) ligne = ligne + 1;        // bas
+        if (direction == 2) col = col - 1;            // gauche
+        if (direction == 3) col = col + 1;            // droite
+
+        // on bouge seulement si la case est dans le labyrinthe et vide
+        if (ligne < grille.size() && col < grille[0].size() && grille[ligne][col] == params.symboleVide)
+        {
+            grille[ligne][col] = params.symboleGarde;                                 // nouvelle case
+            grille[gardes[i].abscisse][gardes[i].ordonnee] = params.symboleVide;      // ancienne case
+        }
+    }
+}
+
 void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos, const position & posDrapeau, players & joueurs, const parametres & params)
 {
     const position depart = pos;
@@ -118,6 +145,7 @@ void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos
         {
             joueurs.J1coups += 1;
             avancerCycle(cycle);
+            deplacerGardes(mat, params);
         }
         respawnSiMort(mat, pos, depart, joueurs.J1lives, joueurs.J1malus, params.symboleJoueur, params);
     }
@@ -166,6 +194,7 @@ void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position 
         {
             joueurs.J2coups += 1;
             avancerCycle(cycle);
+            deplacerGardes(mat, params);
         }
         respawnSiMort(mat, pos,  depart,  joueurs.J1lives, joueurs.J1malus, params.symboleJoueur,  params);
         respawnSiMort(mat, pos2, depart2, joueurs.J2lives,joueurs.J2malus, params.symboleJoueur2, params);

@@ -35,9 +35,10 @@ int main()
                 getch();   // attend une touche avant de continuer
                 break;
             case '2':{
-                while (choix!=0){
+                while (true){
                 guiLevelMenu(); //afficher l'interface du menu des niveaux predefinis
                 char choixLvl=getch();
+                if(choixLvl=='0')break;
                 string nomFichierLvl = string("levels/level") + choixLvl + ".yaml";
                 string nomFichierLb = string("leaderboards/scores") + choixLvl + ".yaml";
                 if (!initJeuFichier(nomFichierLvl,grille,positionJoueur,posDrapeau,params)){
