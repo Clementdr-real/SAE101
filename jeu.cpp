@@ -103,7 +103,7 @@ void bougeJeton (matrice2D & mat, char deplacement, char & choix, position & pos
     {
         clearScreen();
         afficheMatrice2D(mat, joueurs, params, choix, cycle, pos, pos);;
-        cout<<"saisir un deplacement (a z e s) : ";
+        cout<<"saisir un deplacement (z q s d) : ";
         position avant = pos;
         deplacement = getch();
         if (tolower(deplacement)==params.toucheHaut)
