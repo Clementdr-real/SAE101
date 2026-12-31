@@ -77,7 +77,7 @@ int main()
                 cout << endl << "Choisissez un nombre de lignes supérieur a 5 : " << endl;
                 cin >> choixLigne;
 
-                if((choixLigne<5) || (choixColonne>99))
+                if((choixLigne<5) || (choixLigne>99))
                     choixLigne=5;
 
                 if(choixLigne%2==0)
