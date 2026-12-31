@@ -97,8 +97,8 @@ void avancerCycle(cycleJourNuit & cycle)
 
 void deplacerGardes(matrice2D & grille, const parametres & params){
     vector<position> gardes;
-    for (size_t i=0; i < grille.size(); ++i)
-        for (size_t j=0; j < grille[i].size(); ++j) //on parcour toute la grille case par case
+    for (unsigned i=0; i < grille.size(); ++i) // i et j en unsigned pour etre du meme type que les valeurs de la struct position
+        for (unsigned j=0; j < grille[i].size(); ++j) //on parcour toute la grille case par case
             if (grille[i][j] == params.symboleGarde) //si il ya un garde sur la case
                 gardes.push_back({i, j});  //on ajoute leurs positions a la fin du vecteur
 
@@ -179,9 +179,11 @@ void bougeJetonMulti (matrice2D & mat, char deplacement, char & choix, position 
             updateMat(mat,pos,posDrapeau,1,0,joueurs.J1malus, joueurs.J1lives,params);
         if (tolower(deplacement)==params.toucheBas)
             updateMat(mat,pos,posDrapeau,0,1,joueurs.J1malus, joueurs.J1lives,params);
-        if (pos.abscisse != avant.abscisse || pos.ordonnee != avant.ordonnee)
+        if (pos.abscisse != avant.abscisse || pos.ordonnee != avant.ordonnee){
             joueurs.J1coups+=1;
-
+            avancerCycle(cycle);
+            deplacerGardes(mat, params);
+        }
         if (tolower(deplacement)==params2.toucheHaut2)
             updateMat(mat,pos2,posDrapeau,0,-1,joueurs.J2malus, joueurs.J2lives,params2);
         if (tolower(deplacement)==params2.toucheGauche2)
