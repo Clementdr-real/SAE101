@@ -84,7 +84,7 @@ int main()
                 if(choixLigne%2==0)
                     choixLigne+=1;
 
-                genererLabyrinthe(grille, choixColonne, choixLigne, positionJoueur, posDrapeau, params);
+                genererLabyrinthe(grille, choixLigne, choixColonne, positionJoueur, posDrapeau, params);
                 bougeJeton(grille, deplacement,choix, positionJoueur, posDrapeau, joueurs, params);
                 cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
                 resetPlayers(joueurs);
