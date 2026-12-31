@@ -55,6 +55,11 @@ void respawnSiMort(matrice2D & mat, position & pos, const position & depart, ush
 
 void updateMat(matrice2D & mat, position & positionJoueur,const position & posDrapeau, int ordonnee, int abscisse, ushort & malus, ushort & lives, const parametres & params)
 {
+    if (positionJoueur.abscisse == posDrapeau.abscisse && positionJoueur.ordonnee == posDrapeau.ordonnee)
+    {
+        return;
+    }
+
     if ((abscisse < 0 && positionJoueur.abscisse == 0) ||
         (abscisse > 0 && positionJoueur.abscisse + abscisse >= mat.size()) ||
         (ordonnee < 0 && positionJoueur.ordonnee == 0) ||

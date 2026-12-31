@@ -2,6 +2,7 @@
 #include <string>
 #include <fstream>
 
+#include "scores.h"
 #include "type.h"
 
 vector<score> chargerScores(const string & nomFichier){

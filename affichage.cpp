@@ -108,11 +108,10 @@ void afficheMatrice2D (const matrice2D & mat, players & joueurs, const parametre
 
 void afficherTop10 (const vector<score> & listeScores){
     clearScreen();
-    cout << "================================================" << endl;
-    cout << "|                                              |" << endl;
-    cout << "|          "  << "  C L A S S E M E N T " << listeScores[0].niveau <<  "       |"<< endl;
+    cout << "Classement " << listeScores[0].niveau << endl << endl;
+    cout << "TOP :" << "       " << "SCORE :" << "       " << "PSEUDO :" << endl;
     for(size_t n=0;n<listeScores.size();++n){
-        cout << n+1 << "     " << listeScores[n].pseudo << "       " << listeScores[n].nbCoups << endl;
+        cout<< n+1 << "           " << listeScores[n].nbCoups << "            " << listeScores[n].pseudo << endl;
     }
 }
 
@@ -176,25 +175,6 @@ void guiRulesMenu(){
     cout << "|          30 de malus quand on perd notre     |" << endl;
     cout << "|          derniere vie                        |" << endl;
     cout << "| -Jour nuit :                                            |" << endl;
-    cout << "|                                              |" << endl;
-    cout << "|                                              |" << endl;
-    cout << "================================================" << endl;
-}
-
-void guiLeaderboardMenu(){
-    clearScreen();
-    cout << endl;
-    cout << "================================================" << endl;
-    cout << "|                                              |" << endl;
-    cout << "|              C L A S S E M E N T             |" << endl;
-    cout << "|                                              |" << endl;
-    cout << "================================================" << endl;
-    cout << "|  TOP:          PSEUDO:          SCORE:       |" << endl;
-    cout << "|                                              |" << endl;
-    cout << "|                                              |" << endl;
-    cout << "|                                              |" << endl;
-    cout << "|                                              |" << endl;
-    cout << "|                                              |" << endl;
     cout << "|                                              |" << endl;
     cout << "|                                              |" << endl;
     cout << "================================================" << endl;

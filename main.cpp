@@ -67,19 +67,24 @@ int main()
             case '3':{
                 ushort choixColonne;
                 ushort choixLigne;
+                string saisie;
                 cout << "Choisissez un nombre de colonnes supérieur a 5 : " << endl;
-                cin >> choixColonne;
-                if((choixColonne<5) || (choixColonne>99))
+                cin >> saisie;
+                if(!isdigit(saisie[0]) || saisie.size()>2 || stoi(saisie)<5) // si le 1 charactere de la string est pas un chiffre ou si taille>2 (plus de 99) ou si le chiffre < 5
                     choixColonne=5;
+                else
+                    choixColonne=stoi(saisie);
 
                 if(choixColonne%2==0)
                     choixColonne+=1;
 
                 cout << endl << "Choisissez un nombre de lignes supérieur a 5 : " << endl;
-                cin >> choixLigne;
+                cin >> saisie;
 
-                if((choixLigne<5) || (choixLigne>99))
+                if(!isdigit(saisie[0]) || saisie.size()>2 || stoi(saisie)<5)
                     choixLigne=5;
+                else
+                    choixLigne=stoi(saisie);
 
                 if(choixLigne%2==0)
                     choixLigne+=1;
