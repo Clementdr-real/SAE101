@@ -101,6 +101,7 @@ void avancerCycle(cycleJourNuit & cycle)
     ++cycle.nbTours;
     if (cycle.nbTours % kDureeCycle == 0)
         cycle.estJour = !cycle.estJour;
+    //a chaque fois qu on l appel elle va ajouter 1 a nbTour et si on peux le modulo par la duree du cycle qu on veux bah on met l'inverse de jour
 }
 
 void deplacerGardes(matrice2D & grille, const parametres & params){
