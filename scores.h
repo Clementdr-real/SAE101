@@ -2,6 +2,7 @@
 #define SCORES_H
 
 #include <vector>
+#include "type.h"
 
 vector<score> chargerScores(const string & nomFichier);
 void ajouterScore (vector<score> & listeScores, const score & nouveauScore);
