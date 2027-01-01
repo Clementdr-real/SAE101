@@ -19,8 +19,8 @@ bool estVisible(int i, int j, const position & pos, int rayon)
     int ligneJoueur   = pos.abscisse;
     int colonneJoueur = pos.ordonnee;
 
-    bool bonneLigne   = i >= ligneJoueur - rayon   && i <= ligneJoueur + rayon;
-    bool bonneColonne = j >= colonneJoueur - rayon && j <= colonneJoueur + rayon;
+    bool bonneLigne   = i >= ligneJoueur - rayon   && i <= ligneJoueur + rayon; // prend la pos du joueur et soustrait et ajoute le rayon pour savoir jusqu a ou il voit
+    bool bonneColonne = j >= colonneJoueur - rayon && j <= colonneJoueur + rayon; // pareil mais pour les colonnes
 
     return bonneLigne && bonneColonne;
 }
