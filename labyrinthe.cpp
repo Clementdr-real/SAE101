@@ -67,7 +67,7 @@ bool estValide(int lignePos, int colPos, unsigned nbLignes, unsigned nbColonnes)
     return (lignePos > 0 && lignePos < static_cast<int>(nbLignes) - 1 && colPos > 0 && colPos < static_cast<int>(nbColonnes) - 1);
 }
 
-// Ajout de positionJoueur et posDrapeau en paramètres par référence
+// fonction basée sur la fonction de M. Casali et éditée en fonction de nos besoins
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & positionJoueur, position & posDrapeau,const parametres & params) {
     labyrinthe.assign(nbLignes, ligne(nbColonnes, params.symboleMur));
     std::random_device generateurMateriel;
@@ -105,8 +105,11 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
                     static_cast<unsigned>(nouvelleLigne),
                     static_cast<unsigned>(nouvelleCol)
                 };
-                if (rand()%100+1>15) //toutes les 2 cases vides, a 15% de chance de faire apparaitre un garde
+                if (rand()%100+1>15) //toutes les 2 cases vides, a 15% de chance de faire apparaitre un garde et 5% de chance de faire apparaitre le bonus
                     labyrinthe[suivante.abscisse][suivante.ordonnee] = params.symboleVide;
+                else if(rand()%100+1>95){
+                    labyrinthe[suivante.abscisse][suivante.ordonnee] = params.symboleBonus;
+                }
                 else
                     labyrinthe[suivante.abscisse][suivante.ordonnee] = params.symboleGarde;
                 pile.push(suivante);
@@ -136,6 +139,7 @@ void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColo
     }
 }
 
+//modification de la fonction de M. Casali pour l'adapter a un mode multijoueur
 void genererLabyrintheMulti(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes, position & positionJoueur, position & positionJoueur2, position & posDrapeau,const parametres & params) {
     labyrinthe.assign(nbLignes, ligne(nbColonnes, params.symboleMur));
     std::random_device generateurMateriel;
@@ -173,8 +177,10 @@ void genererLabyrintheMulti(matrice2D& labyrinthe, unsigned nbLignes, unsigned n
                     static_cast<unsigned>(nouvelleLigne),
                     static_cast<unsigned>(nouvelleCol)
                 };
-                if (rand()%100+1>15) //toutes les 2 cases vides, a 15% de chance de faire apparaitre un garde
+                if (rand()%100+1>15) //toutes les 2 cases vides, a 15% de chance de faire apparaitre un garde et 5% de chance de faire apparaitre le bonus
                     labyrinthe[suivante.abscisse][suivante.ordonnee] = params.symboleVide;
+                else if(rand()%100+1>95)
+                    labyrinthe[suivante.abscisse][suivante.ordonnee] = params.symboleBonus;
                 else
                     labyrinthe[suivante.abscisse][suivante.ordonnee] = params.symboleGarde;
                 pile.push(suivante);

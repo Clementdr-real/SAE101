@@ -38,11 +38,13 @@ struct parametres {
     char symboleBrouillard   = kBrouillard;
 
     char symboleHeal    = kHeal;
+    char symboleBonus    = kBonus;
 
     unsigned couleurJoueur  = kRouge;
     unsigned couleurDrapeau = kBleu;
     unsigned couleurMur     = kMagenta;
     unsigned couleurHeal    = kVert;
+    unsigned couleurBonus   = kJaune;
     unsigned couleurGarde   = kCyan;
     unsigned couleurHeart   = kRouge;
 

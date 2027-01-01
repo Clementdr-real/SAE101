@@ -23,6 +23,7 @@ const char kMur            = '#';
 const char kGarde          = 'M';
 
 const char kHeal           = '+';
+const char kBonus          = '$';
 
 const char kToucheHautDefaut   = 'z';
 const char kToucheBasDefaut    = 's';

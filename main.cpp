@@ -19,12 +19,13 @@ int main()
     players joueurs;
     string pseudo;
     string level;
+    string trash;  //crée une variable "poubelle" pour pouvoir utiliser des cin pour empecher que le joueur skip le score sans faire expres comme avec getch
     vector<score> classement;
     initParams(params, "config.yaml");
     resetPlayers(joueurs);
     char choix=' ';
 
-    guiIntro();      // se termine quand le joueur a appuyé sur P
+    guiIntro();
     while(choix!='0') {
         guiMainMenu(); // afficher l'interface du menu principal
         choix = getch();
@@ -59,7 +60,7 @@ int main()
                     afficherTop10(classement);
                     resetPlayers(joueurs);
                     cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
-                    getch();
+                    cin >> trash;
                 }
                 }
                 break;
@@ -93,7 +94,7 @@ int main()
                 bougeJeton(grille, deplacement,choix, positionJoueur, posDrapeau, joueurs, params);
                 cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
                 resetPlayers(joueurs);
-                getch();
+                cin >> trash;
                 break;
             }
             case '4':{
@@ -126,7 +127,7 @@ int main()
                 bougeJetonMulti(grille, deplacement,choix, positionJoueur, positionJoueur2, posDrapeau, joueurs, params);
                 cout << endl << "Appuyez sur une touche pour revenir au menu..." << endl;
                 resetPlayers(joueurs);
-                getch();
+                cin >> trash;
                 break;
             }
             case '5':{

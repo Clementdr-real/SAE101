@@ -7,27 +7,25 @@
 
 vector<score> chargerScores(const string & nomFichier){
     vector<score> classement;
-    string valeur;
     string pseudotmp;
     unsigned nbcoupstmp;
     string leveltmp;
     unsigned pos;
     ifstream fichier(nomFichier);
 
-    if (!fichier){
+    if (!fichier){  //si la lecture echoue renvoie classement vide
         return classement;
     }
     else {
-        string ligne;
+        string ligne;  //variable contenant la ligne en cours de lectures
         getline(fichier,ligne); //pour ignorer la 1ere ligne ou il y a écrit score:
-        for (;!fichier.eof();)
-        {
+        while(!fichier.eof()){  // tant qu on a pas atteint la fin du fichier
             getline(fichier,ligne);
             pos = ligne.find(':');
-            pseudotmp = ligne.substr(pos+2);
+            pseudotmp = ligne.substr(pos+2); //extrait le reste de la ligne apres ": "
             getline(fichier,ligne);
             pos = ligne.find(':');
-            nbcoupstmp = stoi(ligne.substr(pos+2));
+            nbcoupstmp = stoi(ligne.substr(pos+2)); //converti les caracteres apres ": " en unsigned
             getline(fichier,ligne);
             pos = ligne.find(':');
             leveltmp = ligne.substr(pos+2);
@@ -57,7 +55,7 @@ void ajouterScore (vector<score> & listeScores, const score & nouveauScore){
 
 bool sauvegarderScores (const string & nomFichier, const vector<score> & listeScores){
     ofstream fichier(nomFichier);
-        if (!fichier.is_open()) {
+        if (!fichier.is_open()) { //si erreur dans l'ouverture on renvoie false
             return false;
         }
         else {

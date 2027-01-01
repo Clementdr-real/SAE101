@@ -174,9 +174,11 @@ void guiRulesMenu(){
     cout << "| -Malus : 10 de malus quand on perd une vie   |" << endl;
     cout << "|          30 de malus quand on perd notre     |" << endl;
     cout << "|          derniere vie                        |" << endl;
-    cout << "| -Jour nuit :                                            |" << endl;
-    cout << "|                                              |" << endl;
-    cout << "|                                              |" << endl;
+    cout << "| -Jour nuit : tout les 10 tours on passe de   |" << endl;
+    cout << "|  jour a nuit ou inversement. Le jour on voit |" << endl;
+    cout << "|  30 case autour de nous et la nuit 3         |" << endl;
+    cout << "| -Bonus($)le bonus a 5% de chance d'apparaitre|" << endl;
+    cout << "|  toute les 2 cases et remet notre malus a 0  |" << endl;
     cout << "================================================" << endl;
 }
 
@@ -224,7 +226,7 @@ void guiIntro(){
         cout << "║ s'écrasent sur Terre. parmi ces artefacts un se fait       ║" << endl;
         cout << "║ plus remarquer que les autres, le Noyau Céleste. Il possède║" << endl;
         cout << "║ des pouvoirs extraordinaires capables de modifier les lois ║" << endl;
-        cout << "║ de la réalité.                                             ║" << endl;
+        cout << "║ de la réalité.                                              ║" << endl;
         cout << "║                                                            ║" << endl;
         cout << "╚════════════════════════════════════════════════════════════╝" << endl;
         cout << endl << "Appuyez sur une touche pour continuer..." << endl;
@@ -290,6 +292,4 @@ void guiIntro(){
         getch();
     }
 }
-
-
 

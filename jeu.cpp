@@ -86,6 +86,9 @@ void updateMat(matrice2D & mat, position & positionJoueur,const position & posDr
     else if(caseCible == params.symboleHeal){
         lives+=1;
     }
+    else if(caseCible == params.symboleBonus){
+        malus=0;
+    }
 
     mat[positionJoueur.abscisse][positionJoueur.ordonnee] = params.symboleVide;
     positionJoueur.abscisse += abscisse;
@@ -248,7 +251,7 @@ void initParams(parametres & params, const string & nomFichierConfig){
     params.symboleJoueur2  = config["symboleJoueur2"];
 }
 
-void resetPlayers(players & joueurs){ //fonction utile pour ne passs garder les scores vies coups etc des joueurs entre 2 parties
+void resetPlayers(players & joueurs){ //fonction utile pour ne pas garder les scores vies coups etc des joueurs entre 2 parties
     joueurs.J1coups=0;
     joueurs.J1malus=0;
     joueurs.J1lives=3;
