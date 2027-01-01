@@ -224,7 +224,7 @@ void guiIntro(){
         cout << "║ s'écrasent sur Terre. parmi ces artefacts un se fait       ║" << endl;
         cout << "║ plus remarquer que les autres, le Noyau Céleste. Il possède║" << endl;
         cout << "║ des pouvoirs extraordinaires capables de modifier les lois ║" << endl;
-        cout << "║ de la réalité.                                              ║" << endl;
+        cout << "║ de la réalité.                                             ║" << endl;
         cout << "║                                                            ║" << endl;
         cout << "╚════════════════════════════════════════════════════════════╝" << endl;
         cout << endl << "Appuyez sur une touche pour continuer..." << endl;
